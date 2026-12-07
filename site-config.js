@@ -17,33 +17,22 @@ window.SITE_CONFIG = {
   /* ---------- PREVIEW MODE ----------
      true  = development preview. Shows small setup notes (like
              "link pending" on videos and the inquiry setup notice).
-     false = live website. Setup notes disappear, videos without a
-             link are hidden, and inquiry buttons only appear once
-             inquiryUrl below is filled in.
+     false = live website. Setup notes disappear and videos without
+             a link are hidden.
      Set this to false right before you publish.                  */
   previewMode: true,
 
 
   /* ---------- PROJECT INQUIRY ----------
-     Paste your booking page, inquiry form or scheduling link here.
-     Examples:
-       "https://calendly.com/your-name/discovery-call"
-       "https://forms.gle/yourFormId"
-       "https://tally.so/r/yourForm"
-       "mailto:you@yourdomain.com"
-     Every "Let's Create" and service button on the site leads here.  */
-  inquiryUrl: "",
+     Every "Let's Create" and service button opens inquiry.html, the
+     branded inquiry page, with the chosen service already selected.
 
-  /* When a visitor picks a service (Commercial, Series, Storytelling),
-     the site adds it to your inquiry link so they do not have to choose
-     again. Example: https://tally.so/r/abc?service=Custom%20Travel%20Commercial
-     Change the name below to match your form's field, or set it to ""
-     to turn this off. For email links the service goes in the subject. */
-  inquiryServiceParam: "service",
-
-  /* true = open the inquiry page in a new browser tab. */
-  inquiryOpensInNewTab: true,
-
+     inquiryFormEndpoint is the address of your Elite Vault Formspree
+     form, for example "https://formspree.io/f/abcdwxyz". It is not a
+     password or secret: Formspree form addresses are meant to be public.
+     Leave it "" until the form exists; the page then shows a preview
+     notice instead of sending.                                      */
+  inquiryFormEndpoint: "",
 
   /* ---------- IMAGES (optional) ----------
      Put image files in the assets/images folder, then type the path.   */

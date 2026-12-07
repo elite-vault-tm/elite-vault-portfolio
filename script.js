@@ -424,79 +424,6 @@
     else contact.remove();
   }
 
-  /* ---------------- INQUIRY ----------------
-     Every CTA leads to the inquiry section and remembers the service
-     the visitor picked. The final button goes to CONFIG.inquiryUrl. */
-  var selectedService = "";
-
-  function inquiryHref(service) {
-    var url = (CONFIG.inquiryUrl || "").trim();
-    if (!url) return "";
-    var label = service && SERVICES[service] && service !== "unsure" ? SERVICES[service].label : "";
-    if (/^mailto:/i.test(url)) {
-      var subject = "Project inquiry" + (label ? ": " + label : "");
-      return url + (url.indexOf("?") > -1 ? "&" : "?") + "subject=" + encodeURIComponent(subject);
-    }
-    if (label && CONFIG.inquiryServiceParam) {
-      return url + (url.indexOf("?") > -1 ? "&" : "?") +
-        encodeURIComponent(CONFIG.inquiryServiceParam) + "=" + encodeURIComponent(label);
-    }
-    return url;
-  }
-
-  function setService(service) {
-    selectedService = service || "";
-    $all('.chooser input[name="service"]').forEach(function (r) { r.checked = r.value === selectedService; });
-    updateInquiryButton();
-  }
-
-  function updateInquiryButton() {
-    var go = $("#inquiry-go");
-    var href = inquiryHref(selectedService);
-    if (href) {
-      go.href = href;
-      if (CONFIG.inquiryOpensInNewTab && !/^mailto:/i.test(href)) { go.target = "_blank"; go.rel = "noopener"; }
-    }
-  }
-
-  function initInquiry() {
-    var configured = !!(CONFIG.inquiryUrl || "").trim();
-    var go = $("#inquiry-go");
-    var notice = $("#inquiry-notice");
-
-    // Live mode with no inquiry link: never publish buttons that go nowhere.
-    if (!configured && !PREVIEW) {
-      $all("[data-inquiry]").forEach(function (a) { a.remove(); });
-      var box = $("#inquiry-box");
-      if (box) box.remove();
-      return;
-    }
-
-    $all("[data-inquiry]").forEach(function (a) {
-      a.addEventListener("click", function () {
-        var s = a.getAttribute("data-inquiry");
-        if (s) setService(s);
-        closeMenu();
-      });
-    });
-
-    $all('.chooser input[name="service"]').forEach(function (r) {
-      r.addEventListener("change", function () { setService(r.value); });
-    });
-
-    if (!configured) {
-      go.addEventListener("click", function (e) {
-        e.preventDefault();
-        var label = selectedService && SERVICES[selectedService] ? SERVICES[selectedService].label : "None selected";
-        notice.hidden = false;
-        notice.innerHTML =
-          '<p class="setup-notice__title">Development preview: inquiry destination awaiting configuration</p>' +
-          "<p>Selected service: <strong>" + esc(label) + "</strong>. Once a booking or inquiry link is added as <code>inquiryUrl</code> in <code>site-config.js</code>, this button will open it with the service already filled in.</p>";
-      });
-    }
-    updateInquiryButton();
-  }
-
   /* ---------------- PLAYER ----------------
      Loads YouTube only when a visitor presses play. Closing the player
      removes the video, which stops playback. One video at a time. */
@@ -571,7 +498,7 @@
     var cta = $("#player-cta");
     if (cta) {
       cta.textContent = service && SERVICES[service] ? SERVICES[service].cta : "Let's Create Yours";
-      cta.setAttribute("data-service", service);
+      cta.href = "inquiry.html" + (service ? "?service=" + service : "");
     }
   }
 
@@ -599,16 +526,6 @@
     });
     $("#player-prev").addEventListener("click", function () { step(-1); });
     $("#player-next").addEventListener("click", function () { step(1); });
-
-    var cta = $("#player-cta");
-    if (cta) {
-      if (!PREVIEW && !(CONFIG.inquiryUrl || "").trim()) { cta.remove(); }
-      else cta.addEventListener("click", function () {
-        var s = cta.getAttribute("data-service");
-        closePlayer();
-        if (s) setService(s);
-      });
-    }
 
     document.addEventListener("keydown", function (e) {
       if (player.hidden) return;
@@ -674,7 +591,7 @@
     var pending = LIBRARY.filter(function (v) { return !youTubeId(v.youtubeUrl); }).length;
     var missing = [];
     if (pending) missing.push(pending + " video link" + (pending > 1 ? "s" : ""));
-    if (!(CONFIG.inquiryUrl || "").trim()) missing.push("inquiry link");
+    if (!(CONFIG.inquiryFormEndpoint || "").trim()) missing.push("inquiry form connection");
     if (!missing.length) return;
     var b = el("div", "preview-badge", "<strong>Preview</strong> Awaiting " + missing.join(" + "));
     b.setAttribute("role", "note");
@@ -688,7 +605,6 @@
   renderStorytelling();
   renderAbout();
   renderFooter();
-  initInquiry();
   initPlayer();
   initNav();
   initReveal();

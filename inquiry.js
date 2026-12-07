@@ -1,0 +1,391 @@
+/* =====================================================================
+   THE ELITE VAULT  |  INQUIRY PAGE BEHAVIOR
+   Sends inquiries to the Formspree form set in site-config.js
+   (inquiryFormEndpoint). No secrets live in this file.
+   ===================================================================== */
+(function () {
+  "use strict";
+
+  var CONFIG = window.SITE_CONFIG || {};
+  var LIBRARY = window.VIDEO_LIBRARY || [];
+  var ENDPOINT = (CONFIG.inquiryFormEndpoint || "").trim();
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var DRAFT_KEY = "ev-inquiry-draft";
+  var SENT_KEY = "ev-inquiry-sent";
+  var loadedAt = Date.now();
+
+  function $(s, r) { return (r || document).querySelector(s); }
+  function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+
+  /* ---------------- production artwork ---------------- */
+  function ytId(url) {
+    if (!url) return null;
+    var m = String(url).match(/(?:shorts\/|embed\/|youtu\.be\/|[?&]v=)([\w-]{11})/);
+    return m ? m[1] : null;
+  }
+  function art(v) {
+    if (v.coverImage) return v.coverImage;
+    var id = ytId(v.youtubeUrl);
+    return id ? "https://i.ytimg.com/vi/" + id + "/oardefault.jpg" : "";
+  }
+  var byId = {};
+  LIBRARY.forEach(function (v) { byId[v.id] = v; });
+  var withArt = LIBRARY.filter(function (v) { return art(v); });
+
+  function frame(v, cls) {
+    var d = document.createElement("div");
+    d.className = cls;
+    d.style.setProperty("--tone", v.tone || "#1c1a17");
+    var src = art(v);
+    if (src) d.style.backgroundImage = "url('" + src + "')";
+    return d;
+  }
+
+  // Hero: four slowly drifting columns of the real productions.
+  function buildReel() {
+    var cols = $all(".reel__col");
+    if (!cols.length || !withArt.length) return;
+    cols.forEach(function (col, ci) {
+      var list = [];
+      for (var i = 0; i < 4; i++) list.push(withArt[(ci * 2 + i) % withArt.length]);
+      list.concat(list).forEach(function (v) { col.appendChild(frame(v, "reel__frame")); });
+    });
+  }
+
+  // Production type cards use matching production artwork.
+  function paintTypes() {
+    $all(".type[data-cover]").forEach(function (card) {
+      var v = byId[card.getAttribute("data-cover")];
+      if (!v) return;
+      var a = $(".type__art", card);
+      a.style.setProperty("--tone", v.tone || "#1c1a17");
+      var src = art(v);
+      if (src) a.style.backgroundImage = "url('" + src + "')";
+    });
+  }
+
+  /* ---------------- form helpers ---------------- */
+  var form = $("#inquiry-form");
+  var alertBox = $("#form-alert");
+  var submitBtn = $("#submit-btn");
+  var platformBoxes = $all("#platforms input");
+  var dateInput = $("#f-date"), dateFlex = $("#f-date-flex");
+  var budgetInput = $("#f-budget"), budgetUnsure = $("#f-budget-unsure");
+
+  function newInquiryId() {
+    var d = new Date();
+    var stamp = d.getFullYear() + String(d.getMonth() + 1).padStart(2, "0") + String(d.getDate()).padStart(2, "0");
+    var rand = Math.random().toString(36).slice(2, 6).toUpperCase();
+    return "EV-" + stamp + "-" + rand;
+  }
+
+  // Today's date as the earliest completion date.
+  (function () {
+    var t = new Date();
+    dateInput.min = t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
+  })();
+
+  dateFlex.addEventListener("change", function () {
+    dateInput.disabled = dateFlex.checked;
+    if (dateFlex.checked) dateInput.value = "";
+    clearError("f-date");
+    saveDraft();
+  });
+  budgetUnsure.addEventListener("change", function () {
+    budgetInput.disabled = budgetUnsure.checked;
+    if (budgetUnsure.checked) budgetInput.value = "";
+    clearError("f-budget");
+    saveDraft();
+  });
+
+  // Exclusive "Not sure yet" pill for platforms.
+  platformBoxes.forEach(function (b) {
+    b.addEventListener("change", function () {
+      if (b.checked && b.value === "Not sure yet") platformBoxes.forEach(function (o) { if (o !== b) o.checked = false; });
+      else if (b.checked) platformBoxes.forEach(function (o) { if (o.value === "Not sure yet") o.checked = false; });
+      setError("platform", "");
+      saveDraft();
+    });
+  });
+
+  // Preselect production type from the portfolio button (?service=...)
+  function preselect() {
+    var svc = new URLSearchParams(location.search).get("service");
+    if (!svc) return;
+    var r = $('.type input[data-service="' + svc + '"]');
+    if (r) r.checked = true;
+  }
+
+  /* ---------------- validation ---------------- */
+  function setError(key, msg) {
+    var err = document.getElementById(key + "-err");
+    if (err) err.textContent = msg || "";
+    var input = document.getElementById(key);
+    if (input) {
+      var f = input.closest(".field");
+      if (f) f.classList.toggle("is-invalid", !!msg);
+      if (msg) input.setAttribute("aria-invalid", "true"); else input.removeAttribute("aria-invalid");
+      input.setAttribute("aria-describedby", key + "-err");
+    }
+  }
+  function clearError(key) { setError(key, ""); }
+
+  var EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function validate() {
+    var problems = [];
+    function need(id, msg) {
+      var el = document.getElementById(id);
+      if (!el.value.trim()) { setError(id, msg); problems.push(el); } else clearError(id);
+    }
+    need("f-name", "Please share your name.");
+    need("f-business", "Please share your agency or business name.");
+    var email = $("#f-email");
+    if (!email.value.trim()) { setError("f-email", "Please share your email so I can reply."); problems.push(email); }
+    else if (!EMAIL.test(email.value.trim())) { setError("f-email", "That email doesn't look quite right."); problems.push(email); }
+    else clearError("f-email");
+    need("f-site", "A website or social page helps me see your brand.");
+
+    if (!$('input[name="Production Type"]:checked')) {
+      $("#type-err").textContent = "Choose what you'd like to create, or pick Help Me Decide.";
+      problems.push($('input[name="Production Type"]'));
+    } else $("#type-err").textContent = "";
+
+    need("f-details", "Tell me a little about what you're promoting.");
+    need("f-audience", "Who do you want this video to reach?");
+    if (!platformBoxes.some(function (b) { return b.checked; })) {
+      setError("platform", "Choose at least one place, or Not sure yet.");
+      problems.push(platformBoxes[0]);
+    }
+    if (!dateFlex.checked && !dateInput.value) { setError("f-date", "Pick a date, or let me know your timing is flexible."); problems.push(dateInput); }
+    else clearError("f-date");
+    if (!budgetUnsure.checked && !budgetInput.value.trim()) { setError("f-budget", "Share a rough range, or choose I'm not sure yet."); problems.push(budgetInput); }
+    else clearError("f-budget");
+    return problems;
+  }
+
+  $all(".field__input").forEach(function (i) {
+    i.addEventListener("input", function () { if (i.closest(".field").classList.contains("is-invalid")) clearError(i.id); saveDraft(); });
+  });
+  $all('input[name="Production Type"]').forEach(function (r) {
+    r.addEventListener("change", function () { $("#type-err").textContent = ""; saveDraft(); updateChapters(); });
+  });
+
+  /* ---------------- draft (survives a refresh in this tab) ---------------- */
+  function collect() {
+    var data = {};
+    $all(".field__input").forEach(function (i) { data[i.id] = i.value; });
+    var t = $('input[name="Production Type"]:checked');
+    data.type = t ? t.value : "";
+    data.platforms = platformBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
+    data.dateFlex = dateFlex.checked;
+    data.budgetUnsure = budgetUnsure.checked;
+    data.inquiryId = $("#f-inquiry-id").value;
+    return data;
+  }
+  function saveDraft() {
+    try { sessionStorage.setItem(DRAFT_KEY, JSON.stringify(collect())); } catch (e) {}
+    updateChapters();
+  }
+  function restoreDraft() {
+    var d;
+    try { d = JSON.parse(sessionStorage.getItem(DRAFT_KEY) || "null"); } catch (e) {}
+    $("#f-inquiry-id").value = (d && d.inquiryId) || newInquiryId();
+    if (!d) return;
+    Object.keys(d).forEach(function (k) { var el = document.getElementById(k); if (el && "value" in el && typeof d[k] === "string") el.value = d[k]; });
+    if (d.type) { var r = $('input[name="Production Type"][value="' + d.type + '"]'); if (r) r.checked = true; }
+    platformBoxes.forEach(function (b) { b.checked = (d.platforms || []).indexOf(b.value) > -1; });
+    dateFlex.checked = !!d.dateFlex; dateInput.disabled = dateFlex.checked;
+    budgetUnsure.checked = !!d.budgetUnsure; budgetInput.disabled = budgetUnsure.checked;
+  }
+
+  /* ---------------- chapter progress ---------------- */
+  var chapters = $all(".chapter");
+  var navItems = $all("#chapter-list li");
+  function chapterDone(ch) {
+    var n = ch.getAttribute("data-ch");
+    if (n === "1") return ["f-name", "f-business", "f-email", "f-site"].every(function (id) { return document.getElementById(id).value.trim(); });
+    if (n === "2") return !!$('input[name="Production Type"]:checked');
+    if (n === "3") return $("#f-details").value.trim() && $("#f-audience").value.trim() && platformBoxes.some(function (b) { return b.checked; });
+    if (n === "4") return (dateFlex.checked || dateInput.value) && (budgetUnsure.checked || budgetInput.value.trim());
+    return false;
+  }
+  function updateChapters() {
+    var done = 0;
+    chapters.forEach(function (ch, i) {
+      var ok = chapterDone(ch);
+      if (ok) done++;
+      if (navItems[i]) navItems[i].classList.toggle("is-done", !!ok);
+    });
+    var meter = $("#chapter-meter");
+    if (meter) meter.style.height = Math.round((done / 4) * 100) + "%";
+  }
+  function watchChapters() {
+    if (!("IntersectionObserver" in window) || reduceMotion) { chapters.forEach(function (c) { c.classList.add("is-in"); }); return; }
+    var reveal = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add("is-in"); reveal.unobserve(e.target); } });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.05 });
+    chapters.forEach(function (c) { reveal.observe(c); });
+    var active = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target.getAttribute("data-ch");
+        navItems.forEach(function (li) { li.classList.toggle("is-active", li.getAttribute("data-ch") === n); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    chapters.forEach(function (c) { active.observe(c); });
+  }
+
+  /* ---------------- duplicate guard ---------------- */
+  function fingerprint(d) {
+    return [d["f-email"], d["f-business"], d.type, d["f-details"]].join("|").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+  function recentlySent(fp) {
+    try {
+      var s = JSON.parse(localStorage.getItem(SENT_KEY) || "null");
+      return s && s.fp === fp && Date.now() - s.at < 24 * 3600 * 1000 ? s : null;
+    } catch (e) { return null; }
+  }
+  function markSent(fp, id) {
+    try { localStorage.setItem(SENT_KEY, JSON.stringify({ fp: fp, at: Date.now(), id: id })); } catch (e) {}
+  }
+
+  /* ---------------- submit ---------------- */
+  var sending = false;
+
+  function showAlert(html) {
+    alertBox.innerHTML = html;
+    alertBox.hidden = false;
+    alertBox.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+  }
+
+  function setSending(on) {
+    sending = on;
+    submitBtn.classList.toggle("is-sending", on);
+    submitBtn.setAttribute("aria-busy", on ? "true" : "false");
+    $(".submit__text", submitBtn).textContent = on ? "Sending Your Story..." : "Submit My Project Inquiry";
+  }
+
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (sending) return;
+    alertBox.hidden = true;
+
+    var problems = validate();
+    if (problems.length) {
+      showAlert("<strong>A few details are still needed.</strong>Please check the highlighted fields below.");
+      setTimeout(function () { problems[0].focus({ preventScroll: false }); }, 350);
+      return;
+    }
+
+    // Combine the friendly inputs into the values that get recorded.
+    $("#f-platforms").value = platformBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(", ");
+    $("#f-date-out").value = dateFlex.checked ? "Flexible" : dateInput.value;
+    $("#f-budget-out").value = budgetUnsure.checked ? "Not sure yet" : budgetInput.value.trim();
+
+    var draft = collect();
+    var fp = fingerprint(draft);
+    var id = $("#f-inquiry-id").value;
+    var prior = recentlySent(fp);
+    if (prior) { celebrate(draft, prior.id, "duplicate"); return; }
+
+    // Spam trap filled in, or a bot that "filled" the form instantly.
+    if (form.elements._gotcha.value || Date.now() - loadedAt < 2500) { celebrate(draft, id, "quiet"); return; }
+
+    if (!ENDPOINT) { celebrate(draft, id, "preview"); return; }
+
+    var data = new FormData(form);
+    data.set("_subject", "New Elite Vault Project Inquiry | " + draft.type + " | " + draft["f-business"]);
+    data.set("_replyto", draft["f-email"].trim());
+
+    setSending(true);
+    var controller = "AbortController" in window ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 20000);
+
+    fetch(ENDPOINT, { method: "POST", body: data, headers: { Accept: "application/json" }, signal: controller ? controller.signal : undefined })
+      .then(function (res) {
+        return res.json().catch(function () { return {}; }).then(function (body) { return { ok: res.ok, body: body }; });
+      })
+      .then(function (r) {
+        clearTimeout(timer);
+        setSending(false);
+        if (r.ok) {
+          markSent(fp, id);
+          celebrate(draft, id, "sent");
+        } else {
+          var detail = r.body && r.body.errors && r.body.errors.length
+            ? r.body.errors.map(function (x) { return x.message; }).join(" ")
+            : "";
+          failed(detail);
+        }
+      })
+      .catch(function () { clearTimeout(timer); setSending(false); failed(""); });
+  });
+
+  function failed(detail) {
+    var contact = (CONFIG.contact && CONFIG.contact.email) ? ' You can also email <a href="mailto:' + CONFIG.contact.email + '">' + CONFIG.contact.email + "</a>." : "";
+    showAlert("<strong>Your inquiry didn't go through.</strong>" +
+      (detail ? detail + " " : "Something interrupted the connection. ") +
+      "Your answers are still here, so please try again in a moment." + contact);
+  }
+
+  /* ---------------- confirmation ---------------- */
+  function celebrate(d, id, mode) {
+    var done = $("#done");
+    var frames = $("#done-frames");
+    if (!frames.children.length && withArt.length) {
+      var picks = withArt.slice(0, 5);
+      var rot = [-8, -4, 0, 4, 8], yy = ["30px", "-10px", "-30px", "-10px", "30px"];
+      picks.forEach(function (v, i) {
+        var f = frame(v, "done__frame");
+        f.style.setProperty("--i", i);
+        f.style.setProperty("--r", rot[i] + "deg");
+        f.style.setProperty("--y", yy[i]);
+        frames.appendChild(f);
+      });
+    }
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    $("#done-summary").innerHTML =
+      "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
+      "<dt>Production</dt><dd>" + esc(d.type) + "</dd>" +
+      "<dt>Business</dt><dd>" + esc(d["f-business"]) + "</dd>";
+
+    var note = $("#done-preview");
+    if (mode === "preview") {
+      note.hidden = false;
+      note.innerHTML = "<strong>Development preview:</strong> nothing was sent. Once the Elite Vault Formspree form is connected in <code>site-config.js</code>, this button delivers the inquiry.";
+    } else if (mode === "duplicate") {
+      note.hidden = false;
+      note.textContent = "This inquiry was already received, so it wasn't sent twice.";
+    } else note.hidden = true;
+
+    try { sessionStorage.removeItem(DRAFT_KEY); } catch (e) {}
+    done.hidden = false;
+    document.documentElement.classList.add("player-open");
+    void done.offsetWidth;
+    done.classList.add("is-open");
+    setTimeout(function () { $("#done-title").focus(); }, 60);
+  }
+
+  /* ---------------- nav + boot ---------------- */
+  var nav = $(".nav");
+  function onScroll() { nav.classList.toggle("is-solid", window.scrollY > 40); }
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+
+  var y = $("#year"); if (y) y.textContent = new Date().getFullYear();
+  if (!ENDPOINT && CONFIG.previewMode !== false) {
+    var pn = $("#preview-notice");
+    pn.hidden = false;
+    pn.innerHTML = "<strong>Development preview:</strong> the Elite Vault Formspree form isn't connected yet, so submitting shows the confirmation without sending anything.";
+  }
+
+  buildReel();
+  paintTypes();
+  restoreDraft();
+  preselect();
+  watchChapters();
+  updateChapters();
+  requestAnimationFrame(function () { document.body.classList.remove("is-loading"); });
+  setTimeout(function () { document.body.classList.remove("is-loading"); }, 300);
+})();

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Start a Project | The Elite Vault Creative Productions</title>
+  <meta name="description" content="Tell The Elite Vault about your travel business, what you're promoting and the experience you want your audience to feel. Custom commercials, branded series and creative storytelling for travel professionals.">
+  <meta name="theme-color" content="#0A0A0A">
+  <meta name="color-scheme" content="dark">
+
+  <!-- Social sharing. Replace SITE_URL after publishing (see README). -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="The Elite Vault">
+  <meta property="og:title" content="Every Great Trip Has a Story. Let's Tell Yours.">
+  <meta property="og:description" content="Start your custom travel video production with The Elite Vault.">
+  <meta property="og:url" content="SITE_URL/inquiry.html">
+  <meta property="og:image" content="SITE_URL/assets/images/og-image.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://i.ytimg.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="inquiry.css">
+</head>
+<body class="inq is-loading">
+  <a class="skip-link" href="#inquiry-form">Skip to the form</a>
+
+  <header class="nav is-solid-on-scroll">
+    <div class="nav__inner">
+      <a class="wordmark" href="index.html" aria-label="The Elite Vault Creative Productions, back to the portfolio">
+        <span class="wordmark__name">The Elite Vault</span>
+        <span class="wordmark__sub">Creative Productions</span>
+      </a>
+      <a class="inq-back" href="index.html#work"><span aria-hidden="true">&larr;</span> Back to the Work</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ================= HERO ================= -->
+    <section class="inq-hero" aria-labelledby="inq-title">
+      <div class="reel" id="reel" aria-hidden="true">
+        <div class="reel__col reel__col--a"></div>
+        <div class="reel__col reel__col--b"></div>
+        <div class="reel__col reel__col--c"></div>
+        <div class="reel__col reel__col--d"></div>
+      </div>
+      <div class="inq-hero__veil" aria-hidden="true"></div>
+      <div class="inq-hero__sweep" aria-hidden="true"></div>
+
+      <div class="wrap inq-hero__content">
+        <p class="eyebrow rise" style="--d:0">Project Inquiry</p>
+        <h1 class="inq-hero__title" id="inq-title">
+          <span class="line"><span class="line__in" style="--d:1">Every Great Trip</span></span>
+          <span class="line"><span class="line__in" style="--d:2">Has a Story.</span></span>
+          <span class="line"><span class="line__in line__in--gold" style="--d:3"><em>Let's Tell Yours.</em></span></span>
+        </h1>
+        <p class="inq-hero__copy rise" style="--d:5">Tell me about your travel business, what you're promoting and the experience you want your audience to feel. I'll handle the creative production while you focus on booking trips.</p>
+        <a class="inq-begin rise" style="--d:6" href="#inquiry-form">
+          <span>Begin Your Inquiry</span>
+          <span class="inq-begin__line" aria-hidden="true"></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- ================= FORM ================= -->
+    <section class="inq-body" aria-label="Project inquiry form">
+      <div class="wrap inq-grid">
+
+        <aside class="chapters" aria-hidden="true">
+          <ol class="chapters__list" id="chapter-list">
+            <li data-ch="1"><span class="chapters__num">01</span><span class="chapters__name">You &amp; Your Business</span></li>
+            <li data-ch="2"><span class="chapters__num">02</span><span class="chapters__name">The Production</span></li>
+            <li data-ch="3"><span class="chapters__num">03</span><span class="chapters__name">The Story</span></li>
+            <li data-ch="4"><span class="chapters__num">04</span><span class="chapters__name">Timing &amp; Budget</span></li>
+            <li data-ch="5"><span class="chapters__num">05</span><span class="chapters__name">Final Details</span></li>
+          </ol>
+          <div class="chapters__meter"><span id="chapter-meter"></span></div>
+        </aside>
+
+        <form id="inquiry-form" class="inq-form" novalidate>
+          <!-- Hidden values recorded with every inquiry -->
+          <input type="hidden" name="Inquiry ID" id="f-inquiry-id">
+          <input type="hidden" name="Lead Source" value="Elite Vault Portfolio Website">
+          <input type="hidden" name="Lead Status" value="New Inquiry">
+          <!-- Spam trap: people never see or fill this -->
+          <div class="trap" aria-hidden="true">
+            <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
+          </div>
+
+          <div class="form-alert" id="form-alert" role="alert" hidden></div>
+
+          <!-- 01 -->
+          <fieldset class="chapter" data-ch="1">
+            <legend class="chapter__head"><span class="chapter__num">01</span><span class="chapter__title">You &amp; Your Business</span></legend>
+            <div class="row row--2">
+              <div class="field">
+                <input class="field__input" type="text" id="f-name" name="Client Name" autocomplete="name" required placeholder=" ">
+                <label class="field__label" for="f-name">Full name</label>
+                <p class="field__error" id="f-name-err"></p>
+              </div>
+              <div class="field">
+                <input class="field__input" type="text" id="f-business" name="Business Name" autocomplete="organization" required placeholder=" ">
+                <label class="field__label" for="f-business">Travel agency or business name</label>
+                <p class="field__error" id="f-business-err"></p>
+              </div>
+            </div>
+            <div class="row row--2">
+              <div class="field">
+                <input class="field__input" type="email" id="f-email" name="Email" autocomplete="email" required placeholder=" " inputmode="email">
+                <label class="field__label" for="f-email">Email address</label>
+                <p class="field__error" id="f-email-err"></p>
+              </div>
+              <div class="field">
+                <input class="field__input" type="text" id="f-site" name="Website or Social" autocomplete="url" required placeholder=" " inputmode="url">
+                <label class="field__label" for="f-site">Business website or social media page</label>
+                <p class="field__hint">A link or an @handle is perfect.</p>
+                <p class="field__error" id="f-site-err"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 02 -->
+          <fieldset class="chapter" data-ch="2" id="type-group" aria-describedby="type-err">
+            <legend class="chapter__head"><span class="chapter__num">02</span><span class="chapter__title">What would you like me to create?</span></legend>
+            <div class="types" id="types">
+              <label class="type" data-cover="grown-folks-getaway">
+                <input type="radio" name="Production Type" value="Custom Travel Commercial" data-service="commercial" required>
+                <span class="type__art" aria-hidden="true"></span>
+                <span class="type__body"><span class="type__kicker">For a trip to sell</span><span class="type__name">Custom Travel Commercial</span></span>
+                <span class="type__check" aria-hidden="true"></span>
+              </label>
+              <label class="type" data-cover="dont-miss-the-moment">
+                <input type="radio" name="Production Type" value="Original Branded Series" data-service="series">
+                <span class="type__art" aria-hidden="true"></span>
+                <span class="type__body"><span class="type__kicker">For a brand to build</span><span class="type__name">Original Branded Series</span></span>
+                <span class="type__check" aria-hidden="true"></span>
+              </label>
+              <label class="type" data-cover="stop-doing-that-for-free">
+                <input type="radio" name="Production Type" value="Creative Brand Storytelling" data-service="storytelling">
+                <span class="type__art" aria-hidden="true"></span>
+                <span class="type__body"><span class="type__kicker">For a message to share</span><span class="type__name">Creative Brand Storytelling</span></span>
+                <span class="type__check" aria-hidden="true"></span>
+              </label>
+              <label class="type type--decide">
+                <input type="radio" name="Production Type" value="Help Me Decide" data-service="unsure">
+                <span class="type__art type__art--type" aria-hidden="true"><span>?</span></span>
+                <span class="type__body"><span class="type__kicker">Not sure yet</span><span class="type__name">Help Me Decide</span></span>
+                <span class="type__check" aria-hidden="true"></span>
+              </label>
+            </div>
+            <p class="field__error" id="type-err"></p>
+          </fieldset>
+
+          <!-- 03 -->
+          <fieldset class="chapter" data-ch="3">
+            <legend class="chapter__head"><span class="chapter__num">03</span><span class="chapter__title">The Story</span></legend>
+            <div class="field field--area">
+              <textarea class="field__input" id="f-details" name="Project Details" rows="5" required placeholder=" "></textarea>
+              <label class="field__label" for="f-details">Tell me about the trip, experience or message you want to promote</label>
+              <p class="field__hint">Destination, dates, the vibe, what makes it special. Whatever you know so far.</p>
+              <p class="field__error" id="f-details-err"></p>
+            </div>
+            <div class="field field--area">
+              <textarea class="field__input" id="f-audience" name="Target Audience" rows="3" required placeholder=" "></textarea>
+              <label class="field__label" for="f-audience">Who is your target audience?</label>
+              <p class="field__hint">For example: girls' trip groups in their 40s, first-time cruisers, couples celebrating milestones.</p>
+              <p class="field__error" id="f-audience-err"></p>
+            </div>
+            <div class="choices" role="group" aria-labelledby="platform-label" aria-describedby="platform-err">
+              <p class="choices__label" id="platform-label">Where do you plan to use your video?</p>
+              <div class="choices__list" id="platforms">
+                <label class="pill"><input type="checkbox" value="Facebook"><span>Facebook</span></label>
+                <label class="pill"><input type="checkbox" value="Instagram"><span>Instagram</span></label>
+                <label class="pill"><input type="checkbox" value="TikTok"><span>TikTok</span></label>
+                <label class="pill"><input type="checkbox" value="YouTube"><span>YouTube</span></label>
+                <label class="pill"><input type="checkbox" value="Website"><span>Website</span></label>
+                <label class="pill"><input type="checkbox" value="Email marketing"><span>Email marketing</span></label>
+                <label class="pill"><input type="checkbox" value="Paid ads"><span>Paid ads</span></label>
+                <label class="pill"><input type="checkbox" value="Not sure yet"><span>Not sure yet</span></label>
+              </div>
+              <input type="hidden" name="Intended Video Platform" id="f-platforms">
+              <p class="field__error" id="platform-err"></p>
+            </div>
+          </fieldset>
+
+          <!-- 04 -->
+          <fieldset class="chapter" data-ch="4">
+            <legend class="chapter__head"><span class="chapter__num">04</span><span class="chapter__title">Timing &amp; Budget</span></legend>
+            <div class="row row--2">
+              <div class="field field--date">
+                <input class="field__input" type="date" id="f-date" placeholder=" ">
+                <label class="field__label field__label--fixed" for="f-date">Desired completion date</label>
+                <label class="tick"><input type="checkbox" id="f-date-flex"><span>My timing is flexible</span></label>
+                <input type="hidden" name="Requested Completion Date" id="f-date-out">
+                <p class="field__error" id="f-date-err"></p>
+              </div>
+              <div class="field">
+                <input class="field__input" type="text" id="f-budget" placeholder=" " autocomplete="off">
+                <label class="field__label" for="f-budget">Estimated project budget</label>
+                <label class="tick"><input type="checkbox" id="f-budget-unsure"><span>I'm not sure yet, let's talk</span></label>
+                <input type="hidden" name="Estimated Budget" id="f-budget-out">
+                <p class="field__hint">A rough range is fine.</p>
+                <p class="field__error" id="f-budget-err"></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <!-- 05 -->
+          <fieldset class="chapter" data-ch="5">
+            <legend class="chapter__head"><span class="chapter__num">05</span><span class="chapter__title">Final Details</span></legend>
+            <div class="field field--area">
+              <textarea class="field__input" id="f-extra" name="Additional Details" rows="3" placeholder=" "></textarea>
+              <label class="field__label" for="f-extra">Additional details <span class="opt">(optional)</span></label>
+            </div>
+          </fieldset>
+
+          <div class="submit">
+            <button type="submit" class="btn btn--gold btn--xl submit__btn" id="submit-btn">
+              <span class="submit__text">Submit My Project Inquiry</span>
+              <span class="submit__bar" aria-hidden="true"></span>
+            </button>
+            <p class="submit__note">No filming. No editing. No complicated AI tools.</p>
+            <p class="submit__privacy">Your details go privately to The Elite Vault and are used only to respond to your inquiry.</p>
+            <p class="setup-notice" id="preview-notice" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= CONFIRMATION ================= -->
+  <div class="done" id="done" role="dialog" aria-modal="true" aria-labelledby="done-title" hidden>
+    <div class="done__frames" id="done-frames" aria-hidden="true"></div>
+    <div class="done__veil" aria-hidden="true"></div>
+    <div class="done__content">
+      <p class="eyebrow done__rise" style="--d:0">Inquiry Received</p>
+      <h2 class="done__title" id="done-title" tabindex="-1">
+        <span class="line"><span class="line__in" style="--d:1">Your Story</span></span>
+        <span class="line"><span class="line__in line__in--gold" style="--d:2"><em>Starts Here.</em></span></span>
+      </h2>
+      <p class="done__copy done__rise" style="--d:4">Thank you for sharing your vision. I'll review your project details and reach out to discuss how we can bring your story to life.</p>
+      <dl class="done__summary done__rise" style="--d:5" id="done-summary"></dl>
+      <div class="cta-row done__rise" style="--d:6">
+        <a class="btn btn--gold" href="index.html">Back to the Portfolio</a>
+        <a class="btn btn--line" href="index.html#series">Watch Travel Chronicles</a>
+      </div>
+      <p class="done__preview setup-notice" id="done-preview" hidden></p>
+    </div>
+  </div>
+
+  <footer class="footer footer--inq">
+    <div class="wrap footer__inner">
+      <p class="footer__legal">&copy; <span id="year"></span> The Elite Vault. Created by Sabrina Nichols Johnson.</p>
+    </div>
+  </footer>
+
+  <script src="site-config.js"></script>
+  <script src="videos.js"></script>
+  <script src="inquiry.js"></script>
+</body>
+</html>

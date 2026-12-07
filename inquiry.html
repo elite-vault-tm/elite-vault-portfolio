@@ -82,9 +82,9 @@
 
         <form id="inquiry-form" class="inq-form" novalidate>
           <!-- Hidden values recorded with every inquiry -->
-          <input type="hidden" name="Inquiry ID" id="f-inquiry-id">
-          <input type="hidden" name="Lead Source" value="Elite Vault Portfolio Website">
-          <input type="hidden" name="Lead Status" value="New Inquiry">
+          <input type="hidden" name="Unique inquiry ID" id="f-inquiry-id">
+          <input type="hidden" name="Lead source" value="Elite Vault Portfolio Website">
+          <input type="hidden" name="Lead status" value="New Inquiry">
           <!-- Spam trap: people never see or fill this -->
           <div class="trap" aria-hidden="true">
             <label>Leave this empty <input type="text" name="_gotcha" tabindex="-1" autocomplete="off"></label>
@@ -97,24 +97,24 @@
             <legend class="chapter__head"><span class="chapter__num">01</span><span class="chapter__title">You &amp; Your Business</span></legend>
             <div class="row row--2">
               <div class="field">
-                <input class="field__input" type="text" id="f-name" name="Client Name" autocomplete="name" required placeholder=" ">
+                <input class="field__input" type="text" id="f-name" name="Client name" autocomplete="name" required placeholder=" ">
                 <label class="field__label" for="f-name">Full name</label>
                 <p class="field__error" id="f-name-err"></p>
               </div>
               <div class="field">
-                <input class="field__input" type="text" id="f-business" name="Business Name" autocomplete="organization" required placeholder=" ">
+                <input class="field__input" type="text" id="f-business" name="Business name" autocomplete="organization" required placeholder=" ">
                 <label class="field__label" for="f-business">Travel agency or business name</label>
                 <p class="field__error" id="f-business-err"></p>
               </div>
             </div>
             <div class="row row--2">
               <div class="field">
-                <input class="field__input" type="email" id="f-email" name="Email" autocomplete="email" required placeholder=" " inputmode="email">
+                <input class="field__input" type="email" id="f-email" name="Email address" autocomplete="email" required placeholder=" " inputmode="email">
                 <label class="field__label" for="f-email">Email address</label>
                 <p class="field__error" id="f-email-err"></p>
               </div>
               <div class="field">
-                <input class="field__input" type="text" id="f-site" name="Website or Social" autocomplete="url" placeholder=" " inputmode="url">
+                <input class="field__input" type="text" id="f-site" name="Website or social media link" autocomplete="url" placeholder=" " inputmode="url">
                 <label class="field__label" for="f-site">Business website or social media page <span class="opt">(optional)</span></label>
                 <p class="field__hint">A link or an @handle is perfect.</p>
                 <p class="field__error" id="f-site-err"></p>
@@ -127,25 +127,25 @@
             <legend class="chapter__head"><span class="chapter__num">02</span><span class="chapter__title">What would you like me to create?</span></legend>
             <div class="types" id="types">
               <label class="type" data-cover="grown-folks-getaway">
-                <input type="radio" name="Production Type" value="Custom Travel Commercial" data-service="commercial" required>
+                <input type="radio" name="Production type" value="Custom Travel Commercial" data-service="commercial" required>
                 <span class="type__art" aria-hidden="true"></span>
                 <span class="type__body"><span class="type__kicker">For a trip to sell</span><span class="type__name">Custom Travel Commercial</span></span>
                 <span class="type__check" aria-hidden="true"></span>
               </label>
               <label class="type" data-cover="dont-miss-the-moment">
-                <input type="radio" name="Production Type" value="Original Branded Series" data-service="series">
+                <input type="radio" name="Production type" value="Original Branded Series" data-service="series">
                 <span class="type__art" aria-hidden="true"></span>
                 <span class="type__body"><span class="type__kicker">For a brand to build</span><span class="type__name">Original Branded Series</span></span>
                 <span class="type__check" aria-hidden="true"></span>
               </label>
               <label class="type" data-cover="stop-doing-that-for-free">
-                <input type="radio" name="Production Type" value="Creative Brand Storytelling" data-service="storytelling">
+                <input type="radio" name="Production type" value="Creative Brand Storytelling" data-service="storytelling">
                 <span class="type__art" aria-hidden="true"></span>
                 <span class="type__body"><span class="type__kicker">For a message to share</span><span class="type__name">Creative Brand Storytelling</span></span>
                 <span class="type__check" aria-hidden="true"></span>
               </label>
               <label class="type type--decide">
-                <input type="radio" name="Production Type" value="Help Me Decide" data-service="unsure">
+                <input type="radio" name="Production type" value="Help Me Decide" data-service="unsure">
                 <span class="type__art type__art--type" aria-hidden="true"><span>?</span></span>
                 <span class="type__body"><span class="type__kicker">Not sure yet</span><span class="type__name">Help Me Decide</span></span>
                 <span class="type__check" aria-hidden="true"></span>
@@ -158,13 +158,13 @@
           <fieldset class="chapter" data-ch="3">
             <legend class="chapter__head"><span class="chapter__num">03</span><span class="chapter__title">The Story</span></legend>
             <div class="field field--area">
-              <textarea class="field__input" id="f-details" name="Project Details" rows="5" required placeholder=" "></textarea>
+              <textarea class="field__input" id="f-details" name="Project details" rows="5" required placeholder=" "></textarea>
               <label class="field__label" for="f-details">Tell me about the trip, experience or message you want to promote</label>
               <p class="field__hint">Destination, dates, the vibe, what makes it special. Whatever you know so far.</p>
               <p class="field__error" id="f-details-err"></p>
             </div>
             <div class="field field--area">
-              <textarea class="field__input" id="f-audience" name="Target Audience" rows="3" required placeholder=" "></textarea>
+              <textarea class="field__input" id="f-audience" name="Target audience" rows="3" required placeholder=" "></textarea>
               <label class="field__label" for="f-audience">Who is your target audience?</label>
               <p class="field__hint">For example: girls' trip groups in their 40s, first-time cruisers, couples celebrating milestones.</p>
               <p class="field__error" id="f-audience-err"></p>
@@ -181,7 +181,7 @@
                 <label class="pill"><input type="checkbox" value="Paid ads"><span>Paid ads</span></label>
                 <label class="pill"><input type="checkbox" value="Not sure yet"><span>Not sure yet</span></label>
               </div>
-              <input type="hidden" name="Intended Video Platform" id="f-platforms">
+              <input type="hidden" name="Intended video platform" id="f-platforms">
               <p class="field__error" id="platform-err"></p>
             </div>
           </fieldset>
@@ -194,14 +194,14 @@
                 <input class="field__input" type="date" id="f-date" placeholder=" ">
                 <label class="field__label field__label--fixed" for="f-date">Desired completion date <span class="opt">(optional)</span></label>
                 <label class="tick"><input type="checkbox" id="f-date-flex"><span>My timing is flexible</span></label>
-                <input type="hidden" name="Requested Completion Date" id="f-date-out">
+                <input type="hidden" name="Requested completion date" id="f-date-out">
                 <p class="field__error" id="f-date-err"></p>
               </div>
               <div class="field">
                 <input class="field__input" type="text" id="f-budget" placeholder=" " autocomplete="off">
                 <label class="field__label" for="f-budget">Estimated project budget <span class="opt">(optional)</span></label>
                 <label class="tick"><input type="checkbox" id="f-budget-unsure"><span>I'm not sure yet, let's talk</span></label>
-                <input type="hidden" name="Estimated Budget" id="f-budget-out">
+                <input type="hidden" name="Estimated budget" id="f-budget-out">
                 <p class="field__hint">A rough range is fine.</p>
                 <p class="field__error" id="f-budget-err"></p>
               </div>
@@ -212,7 +212,7 @@
           <fieldset class="chapter" data-ch="5">
             <legend class="chapter__head"><span class="chapter__num">05</span><span class="chapter__title">Final Details</span></legend>
             <div class="field field--area">
-              <textarea class="field__input" id="f-extra" name="Additional Details" rows="3" placeholder=" "></textarea>
+              <textarea class="field__input" id="f-extra" name="Additional details" rows="3" placeholder=" "></textarea>
               <label class="field__label" for="f-extra">Additional details <span class="opt">(optional)</span></label>
             </div>
           </fieldset>

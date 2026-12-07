@@ -145,9 +145,9 @@
     else if (!EMAIL.test(email.value.trim())) { setError("f-email", "That email doesn't look quite right."); problems.push(email); }
     else clearError("f-email");
 
-    if (!$('input[name="Production Type"]:checked')) {
+    if (!$('input[name="Production type"]:checked')) {
       $("#type-err").textContent = "Choose what you'd like to create, or pick Help Me Decide.";
-      problems.push($('input[name="Production Type"]'));
+      problems.push($('input[name="Production type"]'));
     } else $("#type-err").textContent = "";
 
     need("f-details", "Tell me a little about what you're promoting.");
@@ -164,7 +164,7 @@
   $all(".field__input").forEach(function (i) {
     i.addEventListener("input", function () { if (i.closest(".field").classList.contains("is-invalid")) clearError(i.id); saveDraft(); });
   });
-  $all('input[name="Production Type"]').forEach(function (r) {
+  $all('input[name="Production type"]').forEach(function (r) {
     r.addEventListener("change", function () { $("#type-err").textContent = ""; saveDraft(); updateChapters(); });
   });
 
@@ -172,7 +172,7 @@
   function collect() {
     var data = {};
     $all(".field__input").forEach(function (i) { data[i.id] = i.value; });
-    var t = $('input[name="Production Type"]:checked');
+    var t = $('input[name="Production type"]:checked');
     data.type = t ? t.value : "";
     data.platforms = platformBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
     data.dateFlex = dateFlex.checked;
@@ -190,7 +190,7 @@
     $("#f-inquiry-id").value = (d && d.inquiryId) || newInquiryId();
     if (!d) return;
     Object.keys(d).forEach(function (k) { var el = document.getElementById(k); if (el && "value" in el && typeof d[k] === "string") el.value = d[k]; });
-    if (d.type) { var r = $('input[name="Production Type"][value="' + d.type + '"]'); if (r) r.checked = true; }
+    if (d.type) { var r = $('input[name="Production type"][value="' + d.type + '"]'); if (r) r.checked = true; }
     platformBoxes.forEach(function (b) { b.checked = (d.platforms || []).indexOf(b.value) > -1; });
     dateFlex.checked = !!d.dateFlex; dateInput.disabled = dateFlex.checked;
     budgetUnsure.checked = !!d.budgetUnsure; budgetInput.disabled = budgetUnsure.checked;
@@ -202,7 +202,7 @@
   function chapterDone(ch) {
     var n = ch.getAttribute("data-ch");
     if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
-    if (n === "2") return !!$('input[name="Production Type"]:checked');
+    if (n === "2") return !!$('input[name="Production type"]:checked');
     if (n === "3") return $("#f-details").value.trim() && $("#f-audience").value.trim() && platformBoxes.some(function (b) { return b.checked; });
     // Chapter 4 is optional: it counts once the earlier chapters are complete.
     if (n === "4") return ["1", "2", "3"].every(function (k) { return chapterDone($('.chapter[data-ch="' + k + '"]')); });
@@ -295,6 +295,9 @@
     var data = new FormData(form);
     data.set("_subject", "New Elite Vault Project Inquiry | " + draft.type + " | " + draft["f-business"]);
     data.set("_replyto", draft["f-email"].trim());
+    // Airtable "Submission date" column (date only, visitor's local date).
+    var now = new Date();
+    data.set("Submission date", now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0"));
 
     setSending(true);
     var controller = "AbortController" in window ? new AbortController() : null;

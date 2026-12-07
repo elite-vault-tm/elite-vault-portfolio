@@ -32,7 +32,7 @@ window.SITE_CONFIG = {
      password or secret: Formspree form addresses are meant to be public.
      Leave it "" until the form exists; the page then shows a preview
      notice instead of sending.                                      */
-  inquiryFormEndpoint: "",
+  inquiryFormEndpoint: "https://formspree.io/f/xjyrkrve",
 
   /* ---------- IMAGES (optional) ----------
      Put image files in the assets/images folder, then type the path.   */

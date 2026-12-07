@@ -278,7 +278,8 @@
 
     // Combine the friendly inputs into the values that get recorded.
     $("#f-platforms").value = platformBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; }).join(", ");
-    $("#f-date-out").value = dateFlex.checked ? "Flexible" : dateInput.value;
+    var dParts = dateInput.value.split("-");
+    $("#f-date-out").value = dateFlex.checked ? "Flexible" : (dParts.length === 3 ? (+dParts[1]) + "/" + (+dParts[2]) + "/" + dParts[0] : "");
     $("#f-budget-out").value = budgetUnsure.checked ? "Not sure yet" : budgetInput.value.trim();
 
     var draft = collect();

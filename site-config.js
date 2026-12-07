@@ -20,7 +20,7 @@ window.SITE_CONFIG = {
      false = live website. Setup notes disappear and videos without
              a link are hidden.
      Set this to false right before you publish.                  */
-  previewMode: true,
+  previewMode: false,
 
 
   /* ---------- PROJECT INQUIRY ----------

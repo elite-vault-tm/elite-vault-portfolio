@@ -114,8 +114,8 @@
                 <p class="field__error" id="f-email-err"></p>
               </div>
               <div class="field">
-                <input class="field__input" type="text" id="f-site" name="Website or Social" autocomplete="url" required placeholder=" " inputmode="url">
-                <label class="field__label" for="f-site">Business website or social media page</label>
+                <input class="field__input" type="text" id="f-site" name="Website or Social" autocomplete="url" placeholder=" " inputmode="url">
+                <label class="field__label" for="f-site">Business website or social media page <span class="opt">(optional)</span></label>
                 <p class="field__hint">A link or an @handle is perfect.</p>
                 <p class="field__error" id="f-site-err"></p>
               </div>
@@ -192,14 +192,14 @@
             <div class="row row--2">
               <div class="field field--date">
                 <input class="field__input" type="date" id="f-date" placeholder=" ">
-                <label class="field__label field__label--fixed" for="f-date">Desired completion date</label>
+                <label class="field__label field__label--fixed" for="f-date">Desired completion date <span class="opt">(optional)</span></label>
                 <label class="tick"><input type="checkbox" id="f-date-flex"><span>My timing is flexible</span></label>
                 <input type="hidden" name="Requested Completion Date" id="f-date-out">
                 <p class="field__error" id="f-date-err"></p>
               </div>
               <div class="field">
                 <input class="field__input" type="text" id="f-budget" placeholder=" " autocomplete="off">
-                <label class="field__label" for="f-budget">Estimated project budget</label>
+                <label class="field__label" for="f-budget">Estimated project budget <span class="opt">(optional)</span></label>
                 <label class="tick"><input type="checkbox" id="f-budget-unsure"><span>I'm not sure yet, let's talk</span></label>
                 <input type="hidden" name="Estimated Budget" id="f-budget-out">
                 <p class="field__hint">A rough range is fine.</p>

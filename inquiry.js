@@ -144,7 +144,6 @@
     if (!email.value.trim()) { setError("f-email", "Please share your email so I can reply."); problems.push(email); }
     else if (!EMAIL.test(email.value.trim())) { setError("f-email", "That email doesn't look quite right."); problems.push(email); }
     else clearError("f-email");
-    need("f-site", "A website or social page helps me see your brand.");
 
     if (!$('input[name="Production Type"]:checked')) {
       $("#type-err").textContent = "Choose what you'd like to create, or pick Help Me Decide.";
@@ -157,10 +156,8 @@
       setError("platform", "Choose at least one place, or Not sure yet.");
       problems.push(platformBoxes[0]);
     }
-    if (!dateFlex.checked && !dateInput.value) { setError("f-date", "Pick a date, or let me know your timing is flexible."); problems.push(dateInput); }
-    else clearError("f-date");
-    if (!budgetUnsure.checked && !budgetInput.value.trim()) { setError("f-budget", "Share a rough range, or choose I'm not sure yet."); problems.push(budgetInput); }
-    else clearError("f-budget");
+    // Website, completion date and budget are optional.
+    clearError("f-site"); clearError("f-date"); clearError("f-budget");
     return problems;
   }
 
@@ -204,10 +201,11 @@
   var navItems = $all("#chapter-list li");
   function chapterDone(ch) {
     var n = ch.getAttribute("data-ch");
-    if (n === "1") return ["f-name", "f-business", "f-email", "f-site"].every(function (id) { return document.getElementById(id).value.trim(); });
+    if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
     if (n === "2") return !!$('input[name="Production Type"]:checked');
     if (n === "3") return $("#f-details").value.trim() && $("#f-audience").value.trim() && platformBoxes.some(function (b) { return b.checked; });
-    if (n === "4") return (dateFlex.checked || dateInput.value) && (budgetUnsure.checked || budgetInput.value.trim());
+    // Chapter 4 is optional: it counts once the earlier chapters are complete.
+    if (n === "4") return ["1", "2", "3"].every(function (k) { return chapterDone($('.chapter[data-ch="' + k + '"]')); });
     return false;
   }
   function updateChapters() {

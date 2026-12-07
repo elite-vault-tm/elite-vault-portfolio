@@ -94,7 +94,7 @@ window.VIDEO_LIBRARY = [
     category: "commercial",
     description:
       "A custom cruise promotion designed to showcase the personality, atmosphere and excitement of an adults-only group getaway.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the Grown Folks Getaway Commercial link here
+    youtubeUrl: "https://youtube.com/shorts/mFDGik6u530",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -113,7 +113,7 @@ window.VIDEO_LIBRARY = [
     episode: 1,
     description:
       "The trip is happening with or without you. The series opener about the moment you almost talked yourself out of.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Don't Miss the Moment" link here
+    youtubeUrl: "https://youtube.com/shorts/wfdS7WBWFk4",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -128,7 +128,7 @@ window.VIDEO_LIBRARY = [
     episode: 2,
     description:
       "Every mom who has ever needed a real break will recognize this one.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Mama's on Vacation" link here
+    youtubeUrl: "https://youtube.com/shorts/dvK4VP0EZJ0",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -143,7 +143,7 @@ window.VIDEO_LIBRARY = [
     episode: 3,
     description:
       "Everybody was in. Then the deposit was due. A group trip moment every organizer knows.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste "The Group Chat Got Quiet" link here
+    youtubeUrl: "https://youtube.com/shorts/6xM_5FtfdNU",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -158,7 +158,7 @@ window.VIDEO_LIBRARY = [
     episode: 4,
     description:
       "All aboard means all aboard. A cruise day moment told the Travel Chronicles way.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Hold That Ship!" link here
+    youtubeUrl: "https://youtube.com/shorts/fOUNgrFT-GI",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -173,7 +173,7 @@ window.VIDEO_LIBRARY = [
     episode: 5,
     description:
       "Some memories deserve to include everyone who made them.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Both in the Frame" link here
+    youtubeUrl: "https://youtube.com/shorts/cOH8diwzu_s",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -183,13 +183,12 @@ window.VIDEO_LIBRARY = [
   },
   {
     id: "girl-this-aint-a-field-trip",
-    title: "Girl, This Ain't a Field Trip",   // WORKING TITLE: confirm the exact title, then set titleConfirmed to true
-    titleConfirmed: false,
+    title: "Girl, This Ain't a Field Trip!",   // confirmed from the YouTube title
     category: "travel-chronicles",
     episode: 6,
     description:
       "Grown folks travel by grown folks rules.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Girl, This Ain't a Field Trip" link here
+    youtubeUrl: "https://youtube.com/shorts/tfmjDQPYbao",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -207,7 +206,7 @@ window.VIDEO_LIBRARY = [
     category: "storytelling",
     description:
       "An animated educational story that turns a familiar business frustration into an entertaining, memorable lesson through musical narration.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Wait! Stop Doing That for Free!" link here
+    youtubeUrl: "https://youtube.com/shorts/v6WXR4wsDig",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -221,7 +220,7 @@ window.VIDEO_LIBRARY = [
     category: "storytelling",
     description:
       "An emotionally driven production using animation, original musical storytelling and visual contrast to communicate resilience and entrepreneurial creativity.",
-    youtubeUrl: "PASTE_YOUTUBE_URL_HERE",   // <-- paste the "Monetization Gone. Bag Still Intact!" link here
+    youtubeUrl: "https://youtube.com/shorts/8w9t1Gl15jo",
     coverImage: "",
     coverPosition: "center",
     aspectRatio: "9:16",
@@ -234,20 +233,16 @@ window.VIDEO_LIBRARY = [
 
 
 /* =====================================================================
-   REFERENCE: YOUR NINE UNLISTED YOUTUBE LINKS
-   ---------------------------------------------------------------------
-   These are kept here so nothing gets lost. They have NOT been matched
-   to titles yet, and this list is NOT in the same order as the videos
-   above. Open each link, see which production it is, then copy it into
-   the matching "youtubeUrl" above.
+   REFERENCE: YOUR NINE UNLISTED YOUTUBE LINKS (matched December 7, 2026
+   using each video's YouTube title)
 
-   1. https://youtube.com/shorts/wfdS7WBWFk4   ->  which video? ______
-   2. https://youtube.com/shorts/dvK4VP0EZJ0   ->  which video? ______
-   3. https://youtube.com/shorts/6xM_5FtfdNU   ->  which video? ______
-   4. https://youtube.com/shorts/fOUNgrFT-GI   ->  which video? ______
-   5. https://youtube.com/shorts/tfmjDQPYbao   ->  which video? ______
-   6. https://youtube.com/shorts/cOH8diwzu_s   ->  which video? ______
-   7. https://youtube.com/shorts/mFDGik6u530   ->  which video? ______
-   8. https://youtube.com/shorts/8w9t1Gl15jo   ->  which video? ______
-   9. https://youtube.com/shorts/v6WXR4wsDig   ->  which video? ______
+   https://youtube.com/shorts/mFDGik6u530  Grown Folks Getaway Commercial
+   https://youtube.com/shorts/wfdS7WBWFk4  Don't Miss the Moment
+   https://youtube.com/shorts/dvK4VP0EZJ0  Mama's on Vacation
+   https://youtube.com/shorts/6xM_5FtfdNU  The Group Chat Got Quiet
+   https://youtube.com/shorts/fOUNgrFT-GI  Hold That Ship!
+   https://youtube.com/shorts/cOH8diwzu_s  Both in the Frame
+   https://youtube.com/shorts/tfmjDQPYbao  Girl, This Ain't a Field Trip!
+   https://youtube.com/shorts/v6WXR4wsDig  Wait! Stop Doing That for Free!
+   https://youtube.com/shorts/8w9t1Gl15jo  Monetization Gone. Bag Still Intact!
    ===================================================================== */

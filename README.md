@@ -85,8 +85,8 @@ Then open http://localhost:4173 in your browser.
 
 ## 5. Before going live (checklist)
 
-- [ ] All nine `youtubeUrl` values are pasted in `videos.js`
-- [ ] The working title "Girl, This Ain't a Field Trip" is confirmed, and `titleConfirmed` is set to `true`
+- [x] All nine `youtubeUrl` values are pasted in `videos.js`
+- [x] The title "Girl, This Ain't a Field Trip!" is confirmed
 - [ ] Episode descriptions in `videos.js` read the way you want
 - [ ] `inquiryUrl` is set in `site-config.js`
 - [ ] `previewMode` is set to `false` in `site-config.js`

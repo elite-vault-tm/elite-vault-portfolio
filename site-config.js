@@ -34,6 +34,17 @@ window.SITE_CONFIG = {
      notice instead of sending.                                      */
   inquiryFormEndpoint: "https://formspree.io/f/xjyrkrve",
 
+
+  /* ---------- THE TRAVEL CAMPAIGN UPGRADE: OPEN SPOTS ----------
+     The one number to change as spots are reserved. Lower it only
+     when an approved applicant has PAID. When it reaches 0, the
+     offer closes everywhere on the site and visitors are pointed to
+     the regular production inquiry.                                  */
+  campaignUpgrade: {
+    spotsTotal: 5,
+    spotsAvailable: 5
+  },
+
   /* ---------- IMAGES (optional) ----------
      Put image files in the assets/images folder, then type the path.   */
   portraitImage: "",            // e.g. "assets/images/sabrina-portrait.jpg"

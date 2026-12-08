@@ -283,3 +283,22 @@ textarea.field__input { resize: vertical; min-height: 56px; line-height: 1.55; }
   .pkgopt__tier { grid-column: 1 / -1; }
   .pkgopt__price { margin: 0; padding: 0; text-align: right; }
 }
+
+/* ---------- The Travel Campaign Upgrade application mode ---------- */
+[data-upgrade][hidden], [data-standard][hidden], .chapter[hidden] { display: none !important; }
+.inq-offer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: -14px 0 36px; padding: 14px 20px; border: 1px solid rgba(212,180,120,0.45); background: rgba(10,10,10,0.55); max-width: 560px; }
+.inq-offer__price { font-family: var(--serif); font-size: 2.2rem; line-height: 1; color: var(--gold); }
+.inq-offer__text { font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--ivory); flex: 1; min-width: 180px; }
+.inq-offer a { font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); }
+.inq-offer a:hover { color: var(--gold); border-color: var(--gold); }
+.mode-note { margin: 0 0 28px; padding: 16px 18px; border-left: 2px solid var(--gold); background: rgba(212,180,120,0.07); font-size: 14.5px; color: var(--text); }
+.chapter__intro { color: var(--muted); margin: -6px 0 26px; font-size: 15px; }
+.ready { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 28px; margin-bottom: 8px; }
+.tick--ready { display: flex; align-items: flex-start; margin-top: 10px; color: var(--text); line-height: 1.45; }
+.tick--ready input { flex: none; margin-top: 2px; }
+.ready.is-invalid .tick--ready input:not(:checked) { border-color: #d98c7a; }
+.terms-box { margin: 0 0 14px; border: 1px solid var(--line); }
+.terms-box summary { cursor: pointer; padding: 14px 16px; font-size: 12px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold); }
+.terms-box ul { margin: 0; padding: 0 18px 16px 34px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+.terms-box li { margin-bottom: 6px; }
+@media (max-width: 700px) { .ready { grid-template-columns: 1fr; } }

@@ -301,20 +301,23 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cu-reveal.is-in > .wrap > :nth-child(5) { transition-delay: 1.7s; }
 .cu-reveal.is-in > .wrap > :nth-child(n+6) { transition-delay: 1.9s; }
 .cu-reveal__total { margin: 0 0 28px; }
-.cu-reveal__num { display: block; font-family: var(--serif); font-size: clamp(4.5rem, 14vw, 12rem); line-height: 0.9; color: transparent; -webkit-text-stroke: 1.5px var(--ivory); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.cu-reveal__num { display: block; font-family: var(--serif); font-size: clamp(4.5rem, 14vw, 12rem); line-height: 1.15; padding: 0 0.04em 0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--ivory); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
 .cu-reveal__words { display: block; margin-top: 26px; font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
 .cu-reveal__lead { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 3.2rem); line-height: 1.1; margin: 0; text-transform: uppercase; }
 .cu-reveal__lead span { display: block; color: var(--muted); font-size: 0.62em; margin-top: 8px; letter-spacing: 0.06em; }
-.cu-reveal__price { margin: 0; line-height: 0.9; }
+/* Playfair's old-style 9s drop well below the baseline. background-clip:text only paints inside the box,
+   so the box is kept taller than the ink (about 1.0em with the tails) on every screen size. */
+.cu-reveal__price { margin: clamp(6px, 1.4vw, 18px) 0 clamp(18px, 2.6vw, 34px); line-height: 1; }
 .cu-reveal__price span {
   display: inline-block; font-family: var(--serif); font-size: clamp(7rem, 26vw, 22rem); letter-spacing: -0.03em;
+  line-height: 1.2; padding: 0.04em 0.08em 0.16em; overflow: visible;
   background: linear-gradient(100deg, #a8844a 0%, #f3dfb1 22%, #d4b478 40%, #8a6a33 58%, #f3dfb1 78%, #d4b478 100%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
   filter: drop-shadow(0 0 60px rgba(212,180,120,0.35));
 }
 .cu-reveal.is-in .cu-reveal__price span { animation: shimmer 6s ease-in-out 2s infinite; }
 @keyframes shimmer { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
-.cu-reveal__rate { margin: 4px 0 6px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
+.cu-reveal__rate { margin: 0 0 8px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 .cu-reveal__five { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); margin: 0 0 40px; }
 .cu-reveal__list { list-style: none; padding: 0; margin: 0 auto 44px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 900px; }
 .cu-reveal__list li { display: inline-flex; align-items: center; gap: 10px; padding: 9px 16px 9px 12px; border: 1px solid rgba(212,180,120,0.4); border-radius: 999px; font-size: 13.5px; background: rgba(10,10,10,0.5); }
@@ -523,7 +526,7 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cuf__worth b { font-family: var(--serif); font-size: 2.2rem; letter-spacing: 0; color: var(--ivory); font-weight: 400; margin-right: 8px; -webkit-text-stroke: 0; }
 .cuf__price { display: flex; align-items: baseline; gap: 14px; margin: 0; }
 .cuf__price span { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); max-width: 120px; line-height: 1.35; text-align: right; }
-.cuf__price b { font-family: var(--serif); font-weight: 400; font-size: clamp(3.6rem, 7vw, 6rem); line-height: 0.9; background: linear-gradient(100deg, #a8844a, #f3dfb1 35%, #d4b478 55%, #8a6a33 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cuf__price b { font-family: var(--serif); font-weight: 400; font-size: clamp(3.6rem, 7vw, 6rem); line-height: 1.2; display: inline-block; padding: 0.02em 0.06em 0.14em; background: linear-gradient(100deg, #a8844a, #f3dfb1 35%, #d4b478 55%, #8a6a33 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .cuf__rate { font-size: 11.5px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin: 0 0 22px; text-align: right; }
 .cuf__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 10px; }
 .cuf__more { font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }

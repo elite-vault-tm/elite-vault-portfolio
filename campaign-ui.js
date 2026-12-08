@@ -83,6 +83,7 @@
   function wireYouTube(btn) {
     btn.addEventListener("click", function () {
       var phone = btn.closest(".cu-phone");
+      if (!phone || phone.classList.contains("is-playing") || $("iframe", phone)) return;   // only ever one player
       var id = btn.getAttribute("data-yt");
       var f = document.createElement("iframe");
       f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
@@ -90,10 +91,12 @@
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.allowFullscreen = true;
+      // Stop the silent preview completely before the commercial (with sound) starts.
       var v = $("video", phone);
-      if (v) { v.pause(); v.remove(); }
+      if (v) { v.dataset.hold = "1"; v.pause(); v.removeAttribute("src"); $all("source", v).forEach(function (s) { s.remove(); }); v.load(); v.remove(); }
       phone.appendChild(f);
       phone.classList.add("is-playing");
+      phone.dispatchEvent(new CustomEvent("cu:playing", { bubbles: true }));
       f.focus();
     });
   }
@@ -114,7 +117,11 @@
       if (bar) {
         var past = hero ? hero.getBoundingClientRect().bottom < 0 : window.scrollY > 600;
         var atEnd = finalCta ? finalCta.getBoundingClientRect().top < window.innerHeight * 0.8 : false;
-        var on = past && !atEnd;
+        // Step aside while the commercial or another CTA button is on screen.
+        var inView = $all("#roll-phone, #reveal .btn, .cu-avail__cta .btn").some(function (el) {
+          var r = el.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight;
+        });
+        var on = past && !atEnd && !inView;
         bar.classList.toggle("is-on", on);
         bar.setAttribute("aria-hidden", on ? "false" : "true");
         var b = $("a", bar); if (b) b.tabIndex = on ? 0 : -1;
@@ -136,9 +143,8 @@
     });
 
     /* ----- value stack ----- */
-    var run = 0, shown = {};
+    var shown = {};
     var ledger = $("#ledger-lines");
-    var runEl = $("#ledger-run");
     C.deliverables.forEach(function (d) {
       if (ledger) {
         var li = document.createElement("li");
@@ -148,13 +154,12 @@
       }
       var item = $('.cu-item[data-item="' + d.id + '"]');
       if (!item) return;
-      run += d.value;
-      $("[data-value]", item).innerHTML = money(d.value) + " Value" + '<span class="cu-item__run">Running total ' + money(run) + "</span>";
+      $("[data-value]", item).textContent = money(d.value) + " Value";
       $("[data-name]", item).textContent = d.name;
       $("[data-line]", item).textContent = d.line;
       $("[data-detail]", item).textContent = d.detail;
     });
-    var shownTotal = 0, maxShown = -1;
+    var maxShown = -1;
     function countTo(el, from, to, ms) {
       if (!el) return;
       if (reduceMotion) { el.textContent = money(to); return; }
@@ -173,26 +178,18 @@
       var id = item.getAttribute("data-item");
       if (shown[id]) return;
       shown[id] = true;
-      // The ledger always adds up in order, even if the visitor lands mid-page.
+      // The ledger lights up in order, even if the visitor lands mid-page.
       var idx = -1;
       C.deliverables.forEach(function (x, k) { if (x.id === id) idx = k; });
       if (idx <= maxShown) return;
       maxShown = idx;
-      var sum = 0;
       C.deliverables.forEach(function (x, k) {
         if (k > idx) return;
-        sum += x.value;
         var led = ledger && $('[data-led="' + x.id + '"]', ledger);
         if (led) led.classList.add("is-on");
       });
-      countTo(runEl, shownTotal, sum, 900);
-      shownTotal = sum;
     }, { rootMargin: "0px 0px -30% 0px", threshold: 0.1 });
 
-    var rl = $("#reveal-list");
-    if (rl) C.deliverables.forEach(function (d) {
-      var li = document.createElement("li"); li.textContent = d.short; rl.appendChild(li);
-    });
     observe($all("#reveal"), function (r) {
       r.classList.add("is-in");
       var n = $("#reveal-total");
@@ -224,7 +221,7 @@
         md.innerHTML =
           '<div class="cu-mo" style="--cut:50%">' +
           '<img src="' + esc(C.aiMotion.photo) + '" alt="Original Barbados photograph">' +
-          '<video class="cu-mo__after" src="' + esc(C.aiMotion.clip) + '" muted loop playsinline autoplay aria-label="The same photograph as an AI-generated five-second motion scene"></video>' +
+          '<video class="cu-mo__after" src="' + esc(C.aiMotion.clip) + '" muted loop playsinline preload="metadata" aria-label="The same photograph as an AI-generated five-second motion scene"></video>' +
           '<span class="cu-mo__tag cu-mo__tag--l">Original photo</span><span class="cu-mo__tag cu-mo__tag--r">AI motion upgrade</span>' +
           '<span class="cu-mo__line" aria-hidden="true"></span>' +
           '<input type="range" min="0" max="100" value="50" aria-label="Compare the original photograph with the AI motion scene">' +
@@ -232,7 +229,7 @@
           '<p class="cu-mo__cap">Drag to compare. Example of the optional AI Motion Upgrade, made from the original photograph.</p>';
         var box = $(".cu-mo", md), range = $("input", md);
         range.addEventListener("input", function () { box.style.setProperty("--cut", range.value + "%"); });
-        if (reduceMotion) { var mv = $("video", md); mv.removeAttribute("autoplay"); mv.pause(); }
+        wirePreview($("video", md));   // plays only while on screen; never under reduced motion
       } else {
         // No matching motion clip yet: show only the real photograph. Never a stand-in animation.
         md.innerHTML =
@@ -241,6 +238,17 @@
           '<p class="cu-mo__cap">One of my original Barbados photographs. With the upgrade, a still like this becomes a moving cinematic scene.</p>';
       }
     }
+
+    /* ----- approved portrait for the introduction ----- */
+    var pf = $("#why-portrait");
+    if (pf && C.portrait && C.portrait.src) {
+      pf.innerHTML = '<img src="' + esc(C.portrait.src) + '" alt="' + esc(C.portrait.alt) + '" loading="lazy">';
+      pf.hidden = false;
+      $(".cu-why").classList.add("has-portrait");
+    }
+
+    /* ----- four stages ----- */
+    observe($all("#stages"), function (n) { n.classList.add("is-in"); });
 
     /* ----- camera roll to commercial ----- */
     var grid = $("#roll-photos");
@@ -265,9 +273,9 @@
           return { x: px - (r.left + r.width / 2), y: py - (r.top + r.height / 2) };
         });
       }
-      var landed = false;
+      var landed = false, playing = false;
       function setLanded(on) {
-        if (on === landed || !rollVideo) return;
+        if (playing || on === landed || !rollVideo) return;
         landed = on;
         if (rollVideo.dataset.hold === "1") return;
         if (on) rollVideo.play().catch(function () {});
@@ -287,20 +295,24 @@
           var p = clamp((vh * 0.78 - row.top) / (vh * 0.78 + row.height * 0.15), 0, 1);
           var n = tiles.length;
           tiles.forEach(function (t, i) {
+            // Once the full commercial is playing, every photo stays home in the camera roll.
             var start = 0.18 + (i / n) * 0.5;
-            var k = clamp((p - start) / 0.22, 0, 1);
+            var k = playing ? 0 : clamp((p - start) / 0.22, 0, 1);
             var e = k * k * (3 - 2 * k);
             var o = offsets[i] || { x: 0, y: 0 };
             var img = t.firstChild;
             img.style.transform = "translate(" + (o.x * e).toFixed(1) + "px," + (o.y * e).toFixed(1) + "px) scale(" + (1 - 0.55 * e).toFixed(3) + ")";
-            img.style.opacity = (1 - e * 0.9).toFixed(3);
-            t.style.zIndex = k > 0 ? 5 : "";
+            // Fully visible for most of the flight, then dissolves into the frame: gone (not faint) on arrival.
+            img.style.opacity = (e < 0.55 ? 1 : clamp((1 - e) / 0.45, 0, 1)).toFixed(3);
+            img.style.visibility = k >= 1 ? "hidden" : "";
+            t.style.zIndex = k > 0 && k < 1 ? 5 : "";
           });
           setLanded(p > 0.86);
           // Once the visitor is past the showcase, keep the video quiet.
           if (r.bottom < 0 && rollVideo && !rollVideo.paused) rollVideo.pause();
         };
         var req = function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+        phone.addEventListener("cu:playing", function () { playing = true; landed = false; update(); });
         measure();
         window.addEventListener("scroll", req, { passive: true });
         window.addEventListener("resize", function () {

@@ -554,7 +554,7 @@
       var names = ["You & Your Business", "Your Trip Campaign", "Campaign Ready Check", "The Terms", "Final Details"];
       $all("#chapter-list .chapters__name").forEach(function (n, i) { if (names[i]) n.textContent = names[i]; });
       $(".submit__text", submitBtn).textContent = "Submit My Application";
-      var sn = $(".submit__note"); if (sn) sn.textContent = "Submitting an application doesn't charge anything. Payment is requested only after I approve your campaign.";
+      var sn = $(".submit__note"); if (sn) sn.textContent = "Submitting an application doesn't charge anything or reserve a spot. Spots are secured once I approve your campaign and payment is received.";
       var back = $(".inq-back"); if (back) { back.href = "campaign-upgrade.html"; back.innerHTML = '<span aria-hidden="true">&larr;</span> Back to the Campaign Upgrade'; }
       var dmin = new Date();
       $("#f-departure").min = dmin.getFullYear() + "-" + String(dmin.getMonth() + 1).padStart(2, "0") + "-" + String(dmin.getDate()).padStart(2, "0");

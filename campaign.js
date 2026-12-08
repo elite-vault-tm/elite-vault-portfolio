@@ -67,6 +67,7 @@ window.CAMPAIGN_CONFIG = {
   aiMotion: {
     price: "Starting at an additional $50",
     photo: "assets/campaign/photos/barbados-04.webp",
+    // Expected: assets/campaign/video/barbados-04-motion.mp4 (5 seconds, 768x1024, made FROM barbados-04)
     clip: ""
   },
 
@@ -79,6 +80,14 @@ window.CAMPAIGN_CONFIG = {
       "barbados-01", "barbados-02", "barbados-03", "barbados-04", "barbados-05", "barbados-06",
       "barbados-07", "barbados-08", "barbados-09", "barbados-10", "barbados-11", "barbados-12"
     ]
+  },
+
+  // Portrait for "Why I'm Offering This Opportunity". Leave src "" until
+  // Sabrina provides an approved professional photograph (never stock or
+  // AI-generated). Example: "assets/images/sabrina-portrait.webp"
+  portrait: {
+    src: "",
+    alt: "Sabrina Nichols Johnson, travel advisor and creative director of The Elite Vault"
   },
 
   disclosure: "A demonstration from my own travel business, Elite Tripps™. Not a client production.",

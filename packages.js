@@ -102,7 +102,7 @@ window.PACKAGES_CONFIG = {
   },
 
   terms: [
-    "Final pricing depends on production complexity.",
+    "Published prices reflect the services listed. Advanced AI-generated scenes, original music and additional production requirements are quoted separately.",
     "A 50% deposit is required before production begins.",
     "The remaining balance is due before final delivery.",
     "Advertising spend and social media management are not included."

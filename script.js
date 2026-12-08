@@ -178,14 +178,8 @@
      frames: videos carried over from the previous package sit back,
      the new video in each package steps forward in gold.            */
   function packagePrice(p, cfg) {
-    if (p.id === "teaser" && cfg.foundingOffer && cfg.foundingOffer.active) {
-      return { amount: p.foundingPrice, from: false, offer: true };
-    }
-    if (p.id === "teaser") {
-      return p.regularPrice ? { amount: p.regularPrice.replace(/^Starting at\s*/i, ""), from: /^Starting at/i.test(p.regularPrice), offer: false }
-                            : { amount: "Custom quote", from: false, offer: false, quote: true };
-    }
-    return { amount: p.price, from: !!p.startingAt, offer: false };
+    if (!p.price) return { amount: "Custom quote", from: false, quote: true };
+    return { amount: p.price, from: !!p.startingAt };
   }
 
   function renderPackages() {
@@ -207,14 +201,15 @@
       var frames = el("div", "pk__frames");
       frames.setAttribute("aria-hidden", "true");
       p.videos.forEach(function (vid, j) {
-        var isNew = j >= prevCount;
+        // A frame is "carried" only when the package builds on the one before it.
+        var isNew = !p.includesFrom || j >= prevCount;
         var f = el("div", "pk-frame pk-frame--" + vid.length + (isNew ? " is-new" : " is-carried"));
         f.style.setProperty("--j", j);
         if (art) f.appendChild(buildCover(art, { decorative: true, size: "mini" }));
         f.appendChild(el("span", "pk-frame__cap",
-          '<span class="pk-frame__len">' + (vid.upTo ? "up to " : "") + esc(vid.length) + "</span>" +
+          '<span class="pk-frame__len">' + (vid.upTo ? "up to " : "") + esc(vid.display || vid.length) + "</span>" +
           '<span class="pk-frame__kind">' + esc(vid.label) + "</span>"));
-        if (isNew && i > 0) f.appendChild(el("span", "pk-frame__new", "New"));
+        if (isNew && i > 0 && p.includesFrom) f.appendChild(el("span", "pk-frame__new", "New"));
         frames.appendChild(f);
       });
       prevCount = p.videos.length;
@@ -222,14 +217,12 @@
 
       var body = el("div", "pk__body");
       body.appendChild(el("p", "pk__tier", esc(p.tier) +
-        (price.offer ? ' <span class="pk__flag">' + esc(cfg.foundingOffer.label) + "</span>" : "") +
         (p.recommended ? ' <span class="pk__flag pk__flag--rec">' + esc(cfg.recommendedLabel || "Recommended") + "</span>" : "")));
       var name = el("h3", "pk__name", esc(p.name));
       name.id = "pk-name-" + p.id;
       body.appendChild(name);
       body.appendChild(el("p", "pk__price" + (price.quote ? " pk__price--quote" : ""),
         (price.from ? '<span class="pk__from">Starting at</span>' : "") + '<span class="pk__amt">' + esc(price.amount) + "</span>"));
-      if (price.offer) body.appendChild(el("p", "pk__offer", esc(cfg.foundingOffer.note)));
       body.appendChild(el("p", "pk__summary", esc(p.summary)));
 
       var pips = p.videos.map(function (v, j) { return '<span class="pk__pip' + (j === p.videos.length - 1 ? " is-new" : "") + '"></span>'; }).join("");
@@ -294,6 +287,17 @@
       ca.href = "inquiry.html?package=custom";
       cc.appendChild(ca);
       custom.appendChild(cc);
+    }
+
+    // Standalone service rates: deliberately understated.
+    var indiv = $("#pk-individual");
+    if (indiv && cfg.individual) {
+      var rows = cfg.individual.items.map(function (it) {
+        return '<li><span class="pk-ind__name">' + esc(it.name) + '</span><span class="pk-ind__note">' + esc(it.note) +
+          '</span><span class="pk-ind__price">' + esc(it.price) + "</span></li>";
+      }).join("");
+      indiv.innerHTML = '<p class="pk-ind__label">' + esc(cfg.individual.label) + "</p><ul>" + rows + "</ul>" +
+        '<a class="pk-ind__cta" href="inquiry.html?package=individual">' + esc(cfg.individual.cta) + ' <span aria-hidden="true">&rarr;</span></a>';
     }
 
     var terms = $("#pk-terms");
@@ -389,7 +393,8 @@
     item.appendChild(buildCover(v, { size: "ep" }));
     item.appendChild(el("p", "ep__meta",
       (showNumber && v.episode ? '<span class="ep__num">Episode ' + pad(v.episode) + "</span>" : "") +
-      '<span class="ep__title">' + esc(v.title) + "</span>"));
+      '<span class="ep__title">' + esc(v.title) + "</span>" +
+      (v.tag ? '<span class="ep__tag">' + esc(v.tag) + "</span>" : "")));
     return item;
   }
 
@@ -522,7 +527,7 @@
         "</div>" +
         '<dl class="roles">' +
           "<div><dt>Founder &amp; Creative Director</dt><dd>The Elite Vault Creative Productions</dd></div>" +
-          "<div><dt>Owner</dt><dd>Elite Tripps</dd></div>" +
+          "<div><dt>Owner</dt><dd>Elite Tripps\u2122</dd></div>" +
         "</dl>";
     }
   }
@@ -547,7 +552,7 @@
     var bits = [];
     if (c.email) bits.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>");
     if (c.phone) bits.push('<a href="tel:' + esc(c.phone.replace(/[^\d+]/g, "")) + '">' + esc(c.phone) + "</a>");
-    if (c.eliteTrippsUrl) bits.push('<a href="' + esc(c.eliteTrippsUrl) + '" target="_blank" rel="noopener">Elite Tripps</a>');
+    if (c.eliteTrippsUrl) bits.push('<a href="' + esc(c.eliteTrippsUrl) + '" target="_blank" rel="noopener">Elite Tripps\u2122</a>');
     var contact = $("#footer-contact");
     if (bits.length) contact.innerHTML = bits.join('<span aria-hidden="true"> · </span>');
     else contact.remove();

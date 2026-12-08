@@ -14,6 +14,15 @@
   var SENT_KEY = "ev-inquiry-sent";
   var loadedAt = Date.now();
 
+  /* ---------------- which form: regular inquiry or campaign application ---------------- */
+  var CAMPAIGN = window.CAMPAIGN_CONFIG || null;
+  var spotCfg = CONFIG.campaignUpgrade || {};
+  var SPOTS_TOTAL = parseInt(spotCfg.spotsTotal, 10) || 5;
+  var SPOTS_OPEN = Math.max(0, Math.min(SPOTS_TOTAL, isNaN(parseInt(spotCfg.spotsAvailable, 10)) ? SPOTS_TOTAL : parseInt(spotCfg.spotsAvailable, 10)));
+  var wantsUpgrade = new URLSearchParams(location.search).get("offer") === "upgrade";
+  var UPGRADE = !!(wantsUpgrade && CAMPAIGN && SPOTS_OPEN > 0);
+  var OFFER_FULL = !!(wantsUpgrade && CAMPAIGN && SPOTS_OPEN === 0);
+
   function $(s, r) { return (r || document).querySelector(s); }
   function $all(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
 
@@ -112,8 +121,7 @@
   var PK = window.PACKAGES_CONFIG || null;
   var pkgOptions = [];   // { id, name, price }
   function pkgPriceLabel(p) {
-    if (p.id === "teaser" && PK.foundingOffer && PK.foundingOffer.active) return p.foundingPrice + " " + PK.foundingOffer.label;
-    if (p.id === "teaser") return p.regularPrice || "Custom quote";
+    if (!p.price) return "Custom quote";
     return (p.startingAt ? "Starting at " : "") + p.price;
   }
   function buildPackages() {
@@ -121,6 +129,8 @@
     if (!PK || !wrap) { var blk = $("#pkg-block"); if (blk) blk.hidden = true; return; }
     PK.packages.forEach(function (p) { pkgOptions.push({ id: p.id, tier: p.tier, name: p.name, price: pkgPriceLabel(p), rec: !!p.recommended, commercial: true }); });
     if (PK.custom) pkgOptions.push({ id: "custom", tier: "Beyond the Packages", name: PK.custom.name, price: PK.custom.priceLabel, commercial: false });
+    if (PK.individual) pkgOptions.push({ id: "individual", tier: "Individually", name: "Individual Services", price: "From $99", commercial: false,
+      note: PK.individual.items.map(function (it) { return it.name + " " + it.price; }).join(" \u00b7 ") });
     pkgOptions.push({ id: "unsure", tier: "Not sure yet", name: "Help Me Choose", price: "Let's talk", commercial: false, value: "Not sure yet" });
     pkgOptions.forEach(function (o) {
       var lab = document.createElement("label");
@@ -146,7 +156,7 @@
       var c = $('.type input[data-service="commercial"]');
       if (c && !c.checked) { c.checked = true; $("#type-err").textContent = ""; }
     }
-    if (note) note.textContent = o.commercial ? (PK.sharedNote || "") : (o.id === "custom" ? PK.custom.copy : "");
+    if (note) note.textContent = o.commercial ? (PK.sharedNote || "") : (o.id === "custom" ? PK.custom.copy : (o.note || ""));
     updateChapters();
   }
   // Choosing a series or storytelling production moves a package choice to Custom Production.
@@ -206,6 +216,8 @@
     else if (!EMAIL.test(email.value.trim())) { setError("f-email", "That email doesn't look quite right."); problems.push(email); }
     else clearError("f-email");
 
+    if (UPGRADE) return validateUpgrade(problems);
+
     if (!$('input[name="Production type"]:checked')) {
       $("#type-err").textContent = "Choose what you'd like to create, or pick Help Me Decide.";
       problems.push($('input[name="Production type"]'));
@@ -221,6 +233,44 @@
     clearError("f-site"); clearError("f-date"); clearError("f-budget");
     return problems;
   }
+
+  var LINK = /^(https?:\/\/)?[^\s.]+\.[^\s]{2,}$/i;
+  var readyBoxes = $all("#ready-list input");
+  function validateUpgrade(problems) {
+    function need(id, msg, test) {
+      var el = document.getElementById(id);
+      var v = el.value.trim();
+      if (!v) { setError(id, msg); problems.push(el); }
+      else if (test && !test.test(v)) { setError(id, "That link doesn't look quite right. Please paste the full address."); problems.push(el); }
+      else clearError(id);
+    }
+    need("f-destination", "Which destination is this campaign promoting?");
+    need("f-departure", "Please add the departure date.");
+    need("f-flyer", "Please share a link to your current flyer.", LINK);
+    need("f-landing", "Please share your trip landing page.", LINK);
+    need("f-booking", "Please share your booking link.", LINK);
+    var allReady = readyBoxes.every(function (b) { return b.checked; });
+    $("#ready-list").classList.toggle("is-invalid", !allReady);
+    if (!allReady) { $("#ready-err").textContent = "All eight need to be in place for this offer. If something isn't ready yet, a regular production inquiry is the better fit."; problems.push(readyBoxes.filter(function (b) { return !b.checked; })[0]); }
+    else $("#ready-err").textContent = "";
+    if (!$('input[name="AI Motion Upgrade interest"]:checked')) { $("#ai-err").textContent = "Please choose one."; problems.push($('input[name="AI Motion Upgrade interest"]')); }
+    else $("#ai-err").textContent = "";
+    if (!$("#f-terms").checked) { $("#f-terms-err").textContent = "Please review and agree to the production terms."; problems.push($("#f-terms")); }
+    else $("#f-terms-err").textContent = "";
+    if (!$("#f-portfolio").checked) { $("#f-portfolio-err").textContent = "Portfolio permission is required for this introductory offer."; problems.push($("#f-portfolio")); }
+    else $("#f-portfolio-err").textContent = "";
+    clearError("f-site");
+    return problems;
+  }
+  $all('[data-mode="upgrade"] input[type="checkbox"], [data-mode="upgrade"] input[type="radio"]').forEach(function (b) {
+    b.addEventListener("change", function () {
+      if (readyBoxes.every(function (x) { return x.checked; })) { $("#ready-list").classList.remove("is-invalid"); $("#ready-err").textContent = ""; }
+      if (b.name === "AI Motion Upgrade interest") $("#ai-err").textContent = "";
+      if (b.id === "f-terms" && b.checked) $("#f-terms-err").textContent = "";
+      if (b.id === "f-portfolio" && b.checked) $("#f-portfolio-err").textContent = "";
+      saveDraft();
+    });
+  });
 
   $all(".field__input").forEach(function (i) {
     i.addEventListener("input", function () { if (i.closest(".field").classList.contains("is-invalid")) clearError(i.id); saveDraft(); });
@@ -241,6 +291,9 @@
     data.dateFlex = dateFlex.checked;
     data.budgetUnsure = budgetUnsure.checked;
     data.inquiryId = $("#f-inquiry-id").value;
+    data.boxes = $all('[data-mode="upgrade"] input[type="checkbox"]').filter(function (b) { return b.checked; }).map(function (b) { return b.id; });
+    var ai = $('input[name="AI Motion Upgrade interest"]:checked');
+    data.ai = ai ? ai.value : "";
     return data;
   }
   function saveDraft() {
@@ -258,13 +311,21 @@
     platformBoxes.forEach(function (b) { b.checked = (d.platforms || []).indexOf(b.value) > -1; });
     dateFlex.checked = !!d.dateFlex; dateInput.disabled = dateFlex.checked;
     budgetUnsure.checked = !!d.budgetUnsure; budgetInput.disabled = budgetUnsure.checked;
+    (d.boxes || []).forEach(function (id) { var b = document.getElementById(id); if (b) b.checked = true; });
+    if (d.ai) { var a = $('input[name="AI Motion Upgrade interest"][value="' + d.ai.replace(/"/g, "") + '"]'); if (a) a.checked = true; }
   }
 
   /* ---------------- chapter progress ---------------- */
-  var chapters = $all(".chapter");
-  var navItems = $all("#chapter-list li");
+  var chapters, navItems;
   function chapterDone(ch) {
     var n = ch.getAttribute("data-ch");
+    if (UPGRADE) {
+      if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
+      if (n === "2") return ["f-destination", "f-departure", "f-flyer", "f-landing", "f-booking"].every(function (id) { return document.getElementById(id).value.trim(); });
+      if (n === "3") return readyBoxes.every(function (b) { return b.checked; }) && !!$('input[name="AI Motion Upgrade interest"]:checked');
+      if (n === "4") return $("#f-terms").checked && $("#f-portfolio").checked;
+      return false;
+    }
     if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
     if (n === "2") return !!$('input[name="Production type"]:checked');
     if (n === "3") return $("#f-details").value.trim() && $("#f-audience").value.trim() && platformBoxes.some(function (b) { return b.checked; });
@@ -300,7 +361,7 @@
 
   /* ---------------- duplicate guard ---------------- */
   function fingerprint(d) {
-    return [d["f-email"], d["f-business"], d.type, d["f-details"]].join("|").toLowerCase().replace(/\s+/g, " ").trim();
+    return [d["f-email"], d["f-business"], UPGRADE ? "upgrade" : d.type, UPGRADE ? d["f-flyer"] : d["f-details"]].join("|").toLowerCase().replace(/\s+/g, " ").trim();
   }
   function recentlySent(fp) {
     try {
@@ -325,7 +386,7 @@
     sending = on;
     submitBtn.classList.toggle("is-sending", on);
     submitBtn.setAttribute("aria-busy", on ? "true" : "false");
-    $(".submit__text", submitBtn).textContent = on ? "Sending Your Story..." : "Submit My Project Inquiry";
+    $(".submit__text", submitBtn).textContent = on ? (UPGRADE ? "Sending Your Application..." : "Sending Your Story...") : (UPGRADE ? "Submit My Application" : "Submit My Project Inquiry");
   }
 
   form.addEventListener("submit", function (e) {
@@ -351,6 +412,16 @@
     $("#f-package").value = pkO ? (pkO.value || pkO.name) : "Not sure yet";
     $("#f-package-price").value = pkO && pkO.id !== "unsure" ? pkO.price : "";
 
+    if (UPGRADE) {
+      var dp = $("#f-departure").value.split("-");
+      $("#f-departure-out").value = dp.length === 3 ? (+dp[1]) + "/" + (+dp[2]) + "/" + dp[0] : "";
+      $("#f-ready-out").value = "Confirmed";
+      $("#f-terms-out").value = "Agreed";
+      $("#f-portfolio-out").value = "Granted";
+      $("#u-package").value = CAMPAIGN.packageName;
+      $("#u-package-price").value = CAMPAIGN.priceLabel;
+    }
+
     var draft = collect();
     var fp = fingerprint(draft);
     var id = $("#f-inquiry-id").value;
@@ -363,7 +434,9 @@
     if (!ENDPOINT) { celebrate(draft, id, "preview"); return; }
 
     var data = new FormData(form);
-    data.set("_subject", "New Elite Vault Project Inquiry | " + draft.type + " | " + draft["f-business"]);
+    data.set("_subject", UPGRADE
+      ? "New Travel Campaign Upgrade Application | " + draft["f-destination"] + " | " + draft["f-business"]
+      : "New Elite Vault Project Inquiry | " + draft.type + " | " + draft["f-business"]);
     data.set("_replyto", draft["f-email"].trim());
     // Airtable "Submission date" column (date only, visitor's local date).
     var now = new Date();
@@ -416,6 +489,19 @@
       });
     }
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    if (UPGRADE) {
+      $(".done__content .eyebrow").textContent = "Application Received";
+      $("#done-title").innerHTML = '<span class="line"><span class="line__in" style="--d:1">Your Campaign</span></span>' +
+        '<span class="line"><span class="line__in line__in--gold" style="--d:2"><em>Is in Good Hands.</em></span></span>';
+      $(".done__copy").textContent = "Thank you for applying. I'll personally review your existing travel campaign and contact you within two business days with your next steps.";
+      $("#done-summary").innerHTML =
+        "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
+        "<dt>Offer</dt><dd>" + esc(CAMPAIGN.name) + "</dd>" +
+        "<dt>Destination</dt><dd>" + esc(d["f-destination"]) + "</dd>" +
+        "<dt>Business</dt><dd>" + esc(d["f-business"]) + "</dd>";
+      var sec = $(".done .cta-row .btn--line");
+      if (sec) { sec.href = "campaign-upgrade.html"; sec.textContent = "Back to the Campaign Upgrade"; }
+    } else
     $("#done-summary").innerHTML =
       "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
       "<dt>Production</dt><dd>" + esc(d.type) + "</dd>" +
@@ -452,6 +538,37 @@
     pn.innerHTML = "<strong>Development preview:</strong> the Elite Vault Formspree form isn't connected yet, so submitting shows the confirmation without sending anything.";
   }
 
+  function applyMode() {
+    $all("[data-mode]").forEach(function (fs) {
+      var on = fs.getAttribute("data-mode") === (UPGRADE ? "upgrade" : "standard");
+      fs.hidden = !on;
+      fs.disabled = !on;   // disabled chapters are never sent
+    });
+    $all("[data-upgrade]").forEach(function (n) { n.hidden = !UPGRADE; });
+    $all("[data-standard]").forEach(function (n) { n.hidden = UPGRADE; });
+    if (UPGRADE) {
+      document.body.classList.add("is-upgrade");
+      document.title = "Apply: The Travel Campaign Upgrade | The Elite Vault Creative Productions";
+      $(".inq-hero").setAttribute("aria-labelledby", "inq-title");
+      var sl = $("[data-spots-line]"); if (sl) sl.textContent = SPOTS_OPEN + " of " + SPOTS_TOTAL + " spots available";
+      var names = ["You & Your Business", "Your Trip Campaign", "Campaign Ready Check", "The Terms", "Final Details"];
+      $all("#chapter-list .chapters__name").forEach(function (n, i) { if (names[i]) n.textContent = names[i]; });
+      $(".submit__text", submitBtn).textContent = "Submit My Application";
+      var sn = $(".submit__note"); if (sn) sn.textContent = "Submitting an application doesn't charge anything. Payment is requested only after I approve your campaign.";
+      var back = $(".inq-back"); if (back) { back.href = "campaign-upgrade.html"; back.innerHTML = '<span aria-hidden="true">&larr;</span> Back to the Campaign Upgrade'; }
+      var dmin = new Date();
+      $("#f-departure").min = dmin.getFullYear() + "-" + String(dmin.getMonth() + 1).padStart(2, "0") + "-" + String(dmin.getDate()).padStart(2, "0");
+    }
+    if (OFFER_FULL) {
+      var mn = $("#mode-note");
+      mn.hidden = false;
+      mn.textContent = "The Travel Campaign Upgrade introductory round is full. You're welcome to send a regular production inquiry below.";
+    }
+    chapters = $all(".chapter").filter(function (c) { return !c.hidden; });
+    navItems = $all("#chapter-list li");
+  }
+
+  applyMode();
   buildReel();
   paintTypes();
   buildPackages();

@@ -32,6 +32,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="packages.css">
+  <link rel="stylesheet" href="campaign.css">
 
   <script type="application/ld+json">
   {
@@ -56,6 +57,7 @@
       <nav class="nav__links" aria-label="Primary">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
+        <a href="campaign-upgrade.html" class="nav__offer">Campaign Upgrade</a>
         <a href="#packages">Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
@@ -71,6 +73,7 @@
       <nav aria-label="Mobile">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
+        <a href="campaign-upgrade.html" class="nav__offer">Campaign Upgrade</a>
         <a href="#packages">Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
@@ -290,6 +293,50 @@
       </div>
     </section>
 
+    <!-- ================= THE TRAVEL CAMPAIGN UPGRADE (limited introductory offer) ================= -->
+    <section class="cuf" id="campaign-upgrade" aria-labelledby="cuf-title">
+      <div class="wrap cuf__grid">
+        <div class="cuf__visual" aria-hidden="true">
+          <div class="cuf__photo"><img src="assets/campaign/photos/barbados-01.webp" alt="" loading="lazy"></div>
+          <div class="cuf__photo"><img src="assets/campaign/photos/barbados-07.webp" alt="" loading="lazy"></div>
+          <div class="cuf__photo"><img src="assets/campaign/photos/barbados-05.webp" alt="" loading="lazy"></div>
+          <div class="cuf__photo"><img src="assets/campaign/photos/barbados-12.webp" alt="" loading="lazy"></div>
+          <div class="cu-phone">
+            <video class="cu-phone__video" data-preview muted loop playsinline preload="none" poster="assets/campaign/video/barbados-poster.jpg">
+              <source src="assets/campaign/video/barbados-preview.mp4" type="video/mp4">
+            </video>
+          </div>
+          <p class="cuf__vcap">From camera roll to commercial</p>
+        </div>
+
+        <div class="cuf__body">
+          <p class="cuf__label"><img src="assets/images/elite-vault-lock.png" alt="" width="30" height="30">Limited Introductory Offer</p>
+          <p class="cuf__name">The Travel Campaign Upgrade</p>
+          <h2 class="cuf__title" id="cuf-title">Your Existing Campaign. <em>Reimagined.</em></h2>
+          <p class="cuf__lede">Hand me the trip you're already promoting and the photos already sitting in your phone. I'll turn them into a cinematic campaign that helps travelers feel the vacation before they book it.</p>
+          <ul class="cuf__list" aria-label="Included in The Travel Campaign Upgrade"></ul>
+          <div class="cuf__total">
+            <p class="cuf__worth"><b data-total>$797</b>Worth of custom travel marketing</p>
+            <p class="cuf__price"><span>All yours for just</span><b>$99</b></p>
+          </div>
+          <p class="cuf__rate">Exclusive introductory rate</p>
+          <div class="cuf__open">
+            <p class="cu-spots-chip"><span class="cu-spots-chip__dots" aria-hidden="true"></span><span data-spots-text>5 of 5 Spots Available</span></p>
+            <div class="cuf__act">
+              <a class="btn btn--gold btn--xl" data-apply href="inquiry.html?offer=upgrade">Upgrade My Travel Campaign <span aria-hidden="true" class="arrow">&rarr;</span></a>
+              <a class="cuf__more" href="campaign-upgrade.html">See everything included</a>
+            </div>
+          </div>
+          <div class="cuf__closed">
+            <p class="cu-spots-chip"><span data-spots-text>All Five Spots Are Reserved</span></p>
+            <p class="cuf__lede">The introductory round is full. You can still start a regular production inquiry anytime.</p>
+            <a class="btn btn--line" href="inquiry.html">Start a Production Inquiry</a>
+          </div>
+          <p class="cuf__fine">Five advisors. Five campaigns. Featured example: Barbados, a demonstration from my own travel business, Elite Tripps&trade;. Not a client production.</p>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= 7. PROCESS ================= -->
     <section class="section packages" id="packages" aria-labelledby="packages-title">
       <div class="packages__glow" aria-hidden="true"></div>
@@ -309,6 +356,7 @@
         <p class="pk-shared reveal" id="pk-shared"></p>
 
         <div class="pk-custom reveal" id="pk-custom"></div>
+        <div class="pk-ind reveal" id="pk-individual"></div>
         <ul class="pk-terms reveal" id="pk-terms" aria-label="Production terms"></ul>
       </div>
     </section>
@@ -360,7 +408,7 @@
         <div class="about__text reveal">
           <p class="label"><span class="label__num">08</span> Meet Your Creative Partner</p>
           <h2 class="section-title" id="about-title">I Understand Your Business Because <em>I'm in It, Too.</em></h2>
-          <p class="lede">I'm Sabrina Nichols Johnson, the creative force behind The Elite Vault and the owner of Elite Tripps.</p>
+          <p class="lede">I'm Sabrina Nichols Johnson, the creative force behind The Elite Vault and the owner of Elite Tripps&trade;.</p>
           <p>As a travel professional and AI video creator, I understand what it's like to promote group trips, answer endless questions and try to communicate the excitement of a vacation through a screen.</p>
           <p>That's why I create productions that go beyond displaying trip information.</p>
           <p>I combine travel industry experience, original storytelling, character development and creative AI production to help travel professionals market their businesses differently.</p>
@@ -425,6 +473,8 @@
   <script src="site-config.js"></script>
   <script src="videos.js"></script>
   <script src="packages.js"></script>
+  <script src="campaign.js"></script>
   <script src="script.js"></script>
+  <script src="campaign-ui.js"></script>
 </body>
 </html>

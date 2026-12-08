@@ -238,3 +238,19 @@
   .pk-frame { opacity: 1; translate: none; transition: none; }
   .pk-frame.is-new .cover::before { display: none; }
 }
+
+/* ---------- individual service rates (kept understated) ---------- */
+.pk-ind { margin-top: clamp(28px, 4vw, 44px); padding: 22px 0 0; border-top: 1px solid var(--line); display: grid; grid-template-columns: minmax(160px, 0.6fr) minmax(0, 2fr) auto; gap: 12px 32px; align-items: start; }
+.pk-ind__label { margin: 0; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--faint); padding-top: 3px; }
+.pk-ind ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 32px; }
+.pk-ind li { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; font-size: 14px; line-height: 1.4; }
+.pk-ind__name { color: var(--muted); }
+.pk-ind__note { grid-column: 1; grid-row: 2; font-size: 12.5px; color: var(--faint); }
+.pk-ind__price { grid-column: 2; grid-row: 1; color: var(--text); font-family: var(--serif); }
+.pk-ind__cta { font-size: 12.5px; letter-spacing: 0.04em; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; white-space: nowrap; }
+.pk-ind__cta:hover { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 900px) {
+  .pk-ind { grid-template-columns: 1fr; }
+  .pk-ind ul { grid-template-columns: 1fr; }
+  .pk-ind__cta { justify-self: start; }
+}

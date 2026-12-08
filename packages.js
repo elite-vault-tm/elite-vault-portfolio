@@ -1,87 +1,80 @@
 /* =====================================================================
    THE ELITE VAULT  |  PRODUCTION PACKAGES
    ---------------------------------------------------------------------
-   Edit prices, wording and the Founding Client Offer here. The
+   Edit package prices and wording here. The
    portfolio's package section and the inquiry page both read this
    file, so a change here updates both.
 
-   To end the Founding Client Offer, set foundingOffer.active to false.
-   The Travel Teaser then shows its regularPrice. If regularPrice is
-   empty, it shows "Custom quote" instead of a price.
+   Edit prices, wording and the individual service rates here.
+   The $99 Travel Campaign Upgrade lives separately in campaign.js,
+   and its open spots are set in site-config.js.
    ===================================================================== */
 
 window.PACKAGES_CONFIG = {
 
-  foundingOffer: {
-    active: true,
-    label: "Founding Client Offer",
-    note: "Limited to the first five confirmed clients."
-  },
-
   packages: [
     {
       id: "teaser",
-      tier: "Basic",
+      tier: "Teaser",
       name: "The Travel Teaser",
-      foundingPrice: "$99",      // shown while the Founding Client Offer is active
-      regularPrice: "",          // shown after it ends, e.g. "Starting at $149"
+      price: "$199",
       startingAt: false,
-      summary: "Give travelers their first taste of the experience.",
-      includesFrom: "",
+      summary: "Give travelers their first taste of the experience. One moment, one message, made to stop the scroll.",
       features: [
-        "One 15-second cinematic promotional video",
-        "Custom AI travel visuals",
+        "One 15-second vertical commercial",
+        "Built from your travel photos and video footage",
+        "One focused hook and message",
         "On-screen promotional text",
-        "Background music",
-        "Business branding",
-        "Vertical social media format",
+        "Licensed background music",
+        "Your business branding",
         "One minor revision"
       ],
       videos: [{ length: "15s", label: "Teaser" }],
-      total: "One finished video",
+      total: "One finished commercial",
       revisions: "",
       cta: "Choose My Teaser"
     },
     {
       id: "spotlight",
-      tier: "Standard",
+      tier: "Spotlight",
       name: "The Trip Spotlight",
-      price: "$199",
-      startingAt: true,
-      summary: "Build excitement with a cinematic teaser and a narrated commercial that brings your trip to life.",
+      price: "$399",
+      startingAt: false,
+      summary: "Where the Teaser delivers one moment, the Spotlight tells the whole story, from first look to booking call.",
       recommended: true,       // shows the Recommended tag and the gold button
-      includesFrom: "Basic",
       features: [
-        "One 30-second custom travel commercial",
-        "Custom scriptwriting",
-        "AI voiceover narration",
-        "Story-driven creative direction",
-        "Consistent branding across both videos"
+        "One 15 to 30 second vertical commercial",
+        "A complete story arc built around your trip",
+        "Professional editing of your photos and video footage",
+        "Kinetic typography",
+        "Cinematic transitions",
+        "Licensed background music",
+        "Customized branding and a destination-specific call to action"
       ],
-      videos: [{ length: "15s", label: "Teaser" }, { length: "30s", label: "Commercial" }],
-      total: "Two finished videos",
+      videos: [{ length: "30s", label: "Commercial", display: "15 to 30s" }],
+      total: "One finished commercial",
       revisions: "One consolidated revision round",
       cta: "Choose My Spotlight"
     },
     {
       id: "takeover",
-      tier: "Premium",
+      tier: "Signature",
       name: "The Trip Takeover",
-      price: "$499",
-      startingAt: true,
+      price: "$897",
+      startingAt: false,
       summary: "Keep your trip in front of potential travelers with a coordinated three-video promotional campaign.",
-      includesFrom: "Standard",
       features: [
-        "One cinematic travel commercial up to 60 seconds",
-        "Extended storytelling",
-        "Coordinated campaign visuals",
+        "One 15-second commercial",
+        "One 30-second commercial",
+        "One commercial up to 60 seconds",
+        "Coordinated campaign visuals across all three",
         "Recommended posting sequence",
         "Two consolidated revision rounds"
       ],
       videos: [{ length: "15s", label: "Teaser" }, { length: "30s", label: "Commercial" }, { length: "60s", label: "Cinematic", upTo: true }],
-      total: "Three finished videos",
+      total: "Three finished commercials",
       revisions: "",
-      cta: "Choose My Takeover"
+      cta: "Choose My Signature"
     }
   ],
 
@@ -91,9 +84,21 @@ window.PACKAGES_CONFIG = {
   custom: {
     id: "custom",
     name: "Custom Production",
-    copy: "Original animated series, custom characters, complex dialogue and musical storytelling are available by custom quote. These are not automatically included in the introductory packages.",
+    copy: "Original animated series, custom characters, complex dialogue, complex AI-generated productions and original custom music are available by separate quote. These are not included in the packages.",
     priceLabel: "Custom quote",
     cta: "Request a Custom Quote"
+  },
+
+  // Standalone services. Kept small under the packages; ordered through the inquiry page.
+  individual: {
+    label: "Also Available Individually",
+    items: [
+      { name: "The Experience Commercial", price: "$399", note: "One 15 to 30 second commercial" },
+      { name: "The Campaign Refresh Bundle", price: "$199", note: "Five coordinated promotional graphics" },
+      { name: "The Ready-to-Post Collection", price: "$99", note: "Six captions and a posting plan" },
+      { name: "Private Campaign Strategy Session", price: "$100", note: "30 minutes, one on one" }
+    ],
+    cta: "Ask About Individual Services"
   },
 
   terms: [

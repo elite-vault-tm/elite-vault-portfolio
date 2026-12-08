@@ -37,6 +37,8 @@
      featured      true  = this is the headline video of its section.
                    false = it appears in the regular collection.
      order         Display order inside its section. 1 shows first.
+     tag           OPTIONAL. A short gold label under the title, such as
+                   "Made From Original Travel Photos".
      tone          The color of the title cover shown before artwork
                    loads (or if none is available).
      episode       OPTIONAL. Episode number for series episodes.
@@ -101,6 +103,22 @@ window.VIDEO_LIBRARY = [
     featured: true,
     order: 1,
     tone: "#123a40"
+  },
+
+  {
+    id: "barbados-camera-roll",
+    title: "Barbados | From Camera Roll to Commercial",
+    category: "commercial",
+    description:
+      "A 20-second destination commercial created entirely from original personal travel photographs. A demonstration from my own travel business, Elite Tripps\u2122. Not a client production.",
+    youtubeUrl: "https://youtube.com/shorts/JM9MiDoTi8k",
+    coverImage: "assets/campaign/video/barbados-poster.jpg",
+    coverPosition: "center",
+    aspectRatio: "9:16",
+    featured: false,
+    order: 2,
+    tone: "#0f3b44",
+    tag: "Made From Original Travel Photos"
   },
 
 

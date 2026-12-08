@@ -24,16 +24,14 @@ window.CAMPAIGN_CONFIG = {
       id: "commercial",
       name: "The Experience Commercial",
       value: 399,
-      line: "Make them feel the vacation before they book it.",
-      detail: "One personalized 15 to 30 second cinematic travel commercial. Professional editing of your existing travel photographs and video footage, kinetic typography, licensed background music, cinematic transitions, customized branding and a destination-specific call to action.",
+      detail: "One personalized 15 to 30 second cinematic travel commercial using your existing travel content, customized branding, licensed background music and a compelling call to action.",
       short: "One cinematic commercial"
     },
     {
       id: "refresh",
       name: "The Campaign Refresh Bundle",
       value: 199,
-      line: "Five fresh graphics. Five new reasons to stop scrolling.",
-      detail: "Five coordinated promotional graphics, each with its own job, all sharing one campaign identity.",
+      detail: "Five coordinated promotional graphics.",
       short: "Five custom promotional graphics",
       graphics: [
         { name: "The First Look", job: "Destination introduction" },
@@ -47,29 +45,20 @@ window.CAMPAIGN_CONFIG = {
       id: "ready",
       name: "The Ready-to-Post Collection",
       value: 99,
-      line: "Know what to post, when to post and why.",
-      detail: "Six customized social media captions, one for each finished asset, plus one strategic campaign posting plan.",
+      detail: "Six customized social media captions and one strategic campaign posting plan.",
       short: "Six customized captions and one strategic posting plan"
     },
     {
       id: "session",
       name: "The Private Campaign Strategy Session",
       value: 100,
-      line: "Your campaign, walked through together.",
-      detail: "One private, 30-minute, one-on-one session with me after your assets are delivered. We'll walk through your materials and talk about how to work them into your existing travel marketing.",
+      detail: "One private, 30-minute, one-on-one session with me after delivery to discuss how to strategically use your new marketing assets.",
       short: "One private 30-minute strategy session"
     }
   ],
 
-  // Optional AI Motion Upgrade. Leave clip "" until the matching
-  // AI motion scene made FROM this photo exists; the page then shows
-  // the original photograph only, never a stand-in animation.
-  aiMotion: {
-    price: "Starting at an additional $50",
-    photo: "assets/campaign/photos/barbados-04.webp",
-    // Expected: assets/campaign/video/barbados-04-motion.mp4 (5 seconds, 768x1024, made FROM barbados-04)
-    clip: ""
-  },
+  // The optional AI Motion Upgrade (starting at an additional $50) is offered
+  // through the application form, not on the landing page.
 
   barbados: {
     youtubeId: "JM9MiDoTi8k",

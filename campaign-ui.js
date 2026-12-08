@@ -63,7 +63,6 @@
     }, opts || { rootMargin: "0px 0px -12% 0px", threshold: 0.12 });
     nodes.forEach(function (n) { io.observe(n); });
   }
-  $all(".cu-checks").forEach(function (ul) { $all("li", ul).forEach(function (li, i) { li.style.setProperty("--i", i); }); });
 
   /* ---------- silent preview videos: play only while visible ---------- */
   function wirePreview(v) {
@@ -135,31 +134,23 @@
     setTimeout(function () { document.body.classList.remove("is-loading"); }, 300);
 
     observe($all(".reveal"), function (n) { n.classList.add("is-in"); });
-    observe($all(".cu-checks"), function (n) { n.classList.add("is-in"); });
 
     $all("video[data-preview]").forEach(function (v) {
       if (v.closest("#roll-phone")) return;   // the showcase starts its video when the photos land
       wirePreview(v);
     });
 
-    /* ----- value stack ----- */
-    var shown = {};
-    var ledger = $("#ledger-lines");
+    /* ----- four services ----- */
     C.deliverables.forEach(function (d) {
-      if (ledger) {
-        var li = document.createElement("li");
-        li.setAttribute("data-led", d.id);
-        li.innerHTML = "<span>" + esc(d.name.replace(/^The /, "")) + "</span><b>" + money(d.value) + "</b>";
-        ledger.appendChild(li);
-      }
-      var item = $('.cu-item[data-item="' + d.id + '"]');
+      var item = $('.cu-svc[data-item="' + d.id + '"]');
       if (!item) return;
       $("[data-value]", item).textContent = money(d.value) + " Value";
       $("[data-name]", item).textContent = d.name;
-      $("[data-line]", item).textContent = d.line;
       $("[data-detail]", item).textContent = d.detail;
+      var g = $("[data-graphics]", item);
+      if (g && d.graphics) g.innerHTML = d.graphics.map(function (x) { return "<span>" + esc(x.name) + "</span>"; }).join("");
     });
-    var maxShown = -1;
+
     function countTo(el, from, to, ms) {
       if (!el) return;
       if (reduceMotion) { el.textContent = money(to); return; }
@@ -173,28 +164,41 @@
       }
       requestAnimationFrame(tick);
     }
-    observe($all(".cu-item"), function (item) {
-      item.classList.add("is-in");
-      var id = item.getAttribute("data-item");
-      if (shown[id]) return;
-      shown[id] = true;
-      // The ledger lights up in order, even if the visitor lands mid-page.
-      var idx = -1;
-      C.deliverables.forEach(function (x, k) { if (x.id === id) idx = k; });
-      if (idx <= maxShown) return;
-      maxShown = idx;
-      C.deliverables.forEach(function (x, k) {
-        if (k > idx) return;
-        var led = ledger && $('[data-led="' + x.id + '"]', ledger);
-        if (led) led.classList.add("is-on");
-      });
-    }, { rootMargin: "0px 0px -30% 0px", threshold: 0.1 });
-
     observe($all("#reveal"), function (r) {
       r.classList.add("is-in");
       var n = $("#reveal-total");
       if (n && !reduceMotion) { n.textContent = "$0"; setTimeout(function () { countTo(n, 0, TOTAL, 1400); }, 150); }
     }, { threshold: 0.25 });
+
+    /* ----- sample graphics: tap to enlarge ----- */
+    var lb = $("#lightbox"), stage = $("#lightbox-stage");
+    var gBtns = $all(".cu-g-btn");
+    if (lb && stage && typeof lb.showModal === "function") {
+      var cur = 0, opener = null;
+      var show = function (i) {
+        cur = (i + gBtns.length) % gBtns.length;
+        stage.innerHTML = "";
+        var g = $(".cu-g", gBtns[cur]).cloneNode(true);
+        $all("img", g).forEach(function (im) { im.loading = "eager"; });
+        stage.appendChild(g);
+        lb.setAttribute("aria-label", gBtns[cur].getAttribute("aria-label").replace(/^Enlarge /, ""));
+      };
+      gBtns.forEach(function (b, i) {
+        b.addEventListener("click", function () { opener = b; show(i); lb.showModal(); });
+      });
+      $all(".cu-lightbox__nav", lb).forEach(function (b) {
+        b.addEventListener("click", function () { show(cur + parseInt(b.getAttribute("data-step"), 10)); });
+      });
+      $(".cu-lightbox__close", lb).addEventListener("click", function () { lb.close(); });
+      lb.addEventListener("click", function (e) { if (e.target === lb) lb.close(); });
+      lb.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") show(cur + 1);
+        if (e.key === "ArrowLeft") show(cur - 1);
+      });
+      lb.addEventListener("close", function () { stage.innerHTML = ""; if (opener) opener.focus(); });
+    } else {
+      gBtns.forEach(function (b) { b.disabled = true; });
+    }
 
     /* ----- seats ----- */
     var seats = $("#seats");
@@ -204,38 +208,9 @@
         var taken = s >= SPOTS_OPEN;
         var li = document.createElement("li");
         li.className = "cu-seat" + (taken ? " is-taken" : "");
-        li.style.setProperty("--i", s);
         li.innerHTML = '<img src="assets/campaign/photos/' + seatPhotos[s % seatPhotos.length] + '.webp" alt="" loading="lazy">' +
           "<b>0" + (s + 1) + "</b><span>" + (taken ? "Reserved" : "Open") + "</span>";
         seats.appendChild(li);
-      }
-      observe([seats], function (n) { n.classList.add("is-in"); });
-    }
-
-    /* ----- AI motion demo ----- */
-    var md = $("#motion-demo");
-    var mp = $("[data-motion-price]");
-    if (mp && C.aiMotion) mp.textContent = C.aiMotion.price;
-    if (md && C.aiMotion) {
-      if (C.aiMotion.clip) {
-        md.innerHTML =
-          '<div class="cu-mo" style="--cut:50%">' +
-          '<img src="' + esc(C.aiMotion.photo) + '" alt="Original Barbados photograph">' +
-          '<video class="cu-mo__after" src="' + esc(C.aiMotion.clip) + '" muted loop playsinline preload="metadata" aria-label="The same photograph as an AI-generated five-second motion scene"></video>' +
-          '<span class="cu-mo__tag cu-mo__tag--l">Original photo</span><span class="cu-mo__tag cu-mo__tag--r">AI motion upgrade</span>' +
-          '<span class="cu-mo__line" aria-hidden="true"></span>' +
-          '<input type="range" min="0" max="100" value="50" aria-label="Compare the original photograph with the AI motion scene">' +
-          "</div>" +
-          '<p class="cu-mo__cap">Drag to compare. Example of the optional AI Motion Upgrade, made from the original photograph.</p>';
-        var box = $(".cu-mo", md), range = $("input", md);
-        range.addEventListener("input", function () { box.style.setProperty("--cut", range.value + "%"); });
-        wirePreview($("video", md));   // plays only while on screen; never under reduced motion
-      } else {
-        // No matching motion clip yet: show only the real photograph. Never a stand-in animation.
-        md.innerHTML =
-          '<div class="cu-mo"><img src="' + esc(C.aiMotion.photo) + '" alt="Original Barbados photograph" loading="lazy">' +
-          '<span class="cu-mo__tag cu-mo__tag--l">Original photograph</span></div>' +
-          '<p class="cu-mo__cap">One of my original Barbados photographs. With the upgrade, a still like this becomes a moving cinematic scene.</p>';
       }
     }
 
@@ -246,9 +221,6 @@
       pf.hidden = false;
       $(".cu-why").classList.add("has-portrait");
     }
-
-    /* ----- four stages ----- */
-    observe($all("#stages"), function (n) { n.classList.add("is-in"); });
 
     /* ----- camera roll to commercial ----- */
     var grid = $("#roll-photos");

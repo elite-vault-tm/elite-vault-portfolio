@@ -24,14 +24,14 @@ window.CAMPAIGN_CONFIG = {
       id: "commercial",
       name: "The Experience Commercial",
       value: 399,
-      detail: "One personalized 15–30 second commercial featuring your existing travel content, customized branding and booking CTA.",
+      detail: "One personalized 15–30 second commercial featuring your existing travel content, customized business branding and booking information.",
       short: "One cinematic commercial"
     },
     {
       id: "refresh",
       name: "The Campaign Refresh Bundle",
       value: 199,
-      detail: "Customized with your business branding, trip details and booking information.",
+      detail: "Each graphic is customized with your business branding, confirmed trip details and booking information.",
       short: "Five custom promotional graphics",
       graphics: [
         { name: "The First Look", job: "Destination introduction" },
@@ -45,14 +45,14 @@ window.CAMPAIGN_CONFIG = {
       id: "ready",
       name: "The Ready-to-Post Collection",
       value: 99,
-      detail: "Six personalized captions and a strategic posting plan designed specifically for your existing travel campaign.",
+      detail: "Six personalized, ready-to-post social media captions and one strategic posting plan created specifically for your existing travel campaign.",
       short: "Six customized captions and one strategic posting plan"
     },
     {
       id: "session",
       name: "The Private Campaign Strategy Session",
       value: 100,
-      detail: "A private 30-minute, one-on-one session with me to discuss how to strategically use your completed marketing assets.",
+      detail: "One private, 30-minute, one-on-one session with me to discuss how to strategically use your completed marketing assets. The session takes place after your campaign materials have been delivered.",
       short: "One private 30-minute strategy session"
     }
   ],

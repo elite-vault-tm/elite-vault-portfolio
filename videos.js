@@ -97,7 +97,7 @@ window.VIDEO_LIBRARY = [
     description:
       "A custom cruise promotion designed to showcase the personality, atmosphere and excitement of an adults-only group getaway.",
     youtubeUrl: "https://youtube.com/shorts/mFDGik6u530",
-    coverImage: "",
+    coverImage: "assets/images/covers/grown-folks-getaway.jpg",
     coverPosition: "center",
     aspectRatio: "9:16",
     featured: true,

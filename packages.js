@@ -26,7 +26,7 @@ window.PACKAGES_CONFIG = {
       foundingPrice: "$99",      // shown while the Founding Client Offer is active
       regularPrice: "",          // shown after it ends, e.g. "Starting at $149"
       startingAt: false,
-      summary: "A quick, scroll-stopping first look at your trip.",
+      summary: "Give travelers their first taste of the experience.",
       includesFrom: "",
       features: [
         "One 15-second cinematic promotional video",
@@ -48,7 +48,8 @@ window.PACKAGES_CONFIG = {
       name: "The Trip Spotlight",
       price: "$199",
       startingAt: true,
-      summary: "Your teaser, plus a story-driven commercial with a voice.",
+      summary: "Build excitement with a cinematic teaser and a narrated commercial that brings your trip to life.",
+      recommended: true,       // shows the Recommended tag and the gold button
       includesFrom: "Basic",
       features: [
         "One 30-second custom travel commercial",
@@ -68,7 +69,7 @@ window.PACKAGES_CONFIG = {
       name: "The Trip Takeover",
       price: "$499",
       startingAt: true,
-      summary: "A complete video campaign for your trip, from first look to full story.",
+      summary: "Keep your trip in front of potential travelers with a coordinated three-video promotional campaign.",
       includesFrom: "Standard",
       features: [
         "One cinematic travel commercial up to 60 seconds",
@@ -84,12 +85,13 @@ window.PACKAGES_CONFIG = {
     }
   ],
 
-  sharedNote: "All videos within a package promote the same trip or campaign and may share production assets.",
+  sharedNote: "All videos within a package promote the same trip and may be adapted from shared campaign footage.",
+  recommendedLabel: "Recommended",
 
   custom: {
     id: "custom",
     name: "Custom Production",
-    copy: "Original animated series, recurring characters, complex dialogue and musical storytelling are available by custom quote. These are not automatically included in the introductory packages.",
+    copy: "Original animated series, custom characters, complex dialogue and musical storytelling are available by custom quote. These are not automatically included in the introductory packages.",
     priceLabel: "Custom quote",
     cta: "Request a Custom Quote"
   },

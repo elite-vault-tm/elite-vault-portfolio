@@ -198,7 +198,7 @@
 
     cfg.packages.forEach(function (p, i) {
       var price = packagePrice(p, cfg);
-      var card = el("li", "pk pk--" + p.id + " reveal");
+      var card = el("li", "pk pk--" + p.id + (p.recommended ? " pk--recommended" : "") + " reveal");
       card.id = "pk-" + p.id;
       card.style.setProperty("--i", i);
       card.setAttribute("aria-labelledby", "pk-name-" + p.id);
@@ -221,7 +221,9 @@
       card.appendChild(el("div", "pk__stage", "")).appendChild(frames);
 
       var body = el("div", "pk__body");
-      body.appendChild(el("p", "pk__tier", esc(p.tier) + (price.offer ? ' <span class="pk__flag">' + esc(cfg.foundingOffer.label) + "</span>" : "")));
+      body.appendChild(el("p", "pk__tier", esc(p.tier) +
+        (price.offer ? ' <span class="pk__flag">' + esc(cfg.foundingOffer.label) + "</span>" : "") +
+        (p.recommended ? ' <span class="pk__flag pk__flag--rec">' + esc(cfg.recommendedLabel || "Recommended") + "</span>" : "")));
       var name = el("h3", "pk__name", esc(p.name));
       name.id = "pk-name-" + p.id;
       body.appendChild(name);
@@ -239,7 +241,7 @@
       if (p.revisions) list.appendChild(el("li", "", esc(p.revisions)));
       body.appendChild(list);
 
-      var cta = el("a", "btn " + (i === cfg.packages.length - 1 ? "btn--gold" : "btn--line") + " pk__cta",
+      var cta = el("a", "btn " + (p.recommended ? "btn--gold" : "btn--line") + " pk__cta",
         esc(p.cta) + ' <span aria-hidden="true" class="arrow">&rarr;</span>');
       cta.href = "inquiry.html?package=" + encodeURIComponent(p.id);
       body.appendChild(cta);
@@ -248,7 +250,9 @@
 
       if (tabs) {
         var t = el("button", "pk-tabs__tab" + (i === 0 ? " is-active" : ""),
-          '<span class="pk-tabs__tier">' + esc(p.tier) + "</span>" + esc(p.name.replace(/^The /, "")));
+          '<span class="pk-tabs__tier">' + esc(p.tier) + "</span>" +
+          '<span class="pk-tabs__name">' + esc(p.name.replace(/^The /, "")) + "</span>" +
+          '<span class="pk-tabs__price">' + (price.from ? "From " : "") + esc(price.amount) + "</span>");
         t.type = "button";
         t.setAttribute("aria-controls", card.id);
         t.addEventListener("click", function () {
@@ -270,7 +274,7 @@
     }
 
     var shared = $("#pk-shared");
-    if (shared) shared.textContent = cfg.sharedNote || "";
+    if (shared && cfg.sharedNote) shared.innerHTML = '<span class="pk-shared__mark" aria-hidden="true"></span>' + esc(cfg.sharedNote);
 
     var custom = $("#pk-custom");
     if (custom && cfg.custom) {

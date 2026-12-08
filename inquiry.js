@@ -108,12 +108,73 @@
     });
   });
 
-  // Preselect production type from the portfolio button (?service=...)
+  /* ---------------- introductory packages (from packages.js) ---------------- */
+  var PK = window.PACKAGES_CONFIG || null;
+  var pkgOptions = [];   // { id, name, price }
+  function pkgPriceLabel(p) {
+    if (p.id === "teaser" && PK.foundingOffer && PK.foundingOffer.active) return p.foundingPrice + " " + PK.foundingOffer.label;
+    if (p.id === "teaser") return p.regularPrice || "Custom quote";
+    return (p.startingAt ? "Starting at " : "") + p.price;
+  }
+  function buildPackages() {
+    var wrap = $("#pkgs");
+    if (!PK || !wrap) { var blk = $("#pkg-block"); if (blk) blk.hidden = true; return; }
+    PK.packages.forEach(function (p) { pkgOptions.push({ id: p.id, tier: p.tier, name: p.name, price: pkgPriceLabel(p), rec: !!p.recommended, commercial: true }); });
+    if (PK.custom) pkgOptions.push({ id: "custom", tier: "Beyond the Packages", name: PK.custom.name, price: PK.custom.priceLabel, commercial: false });
+    pkgOptions.push({ id: "unsure", tier: "Not sure yet", name: "Help Me Choose", price: "Let's talk", commercial: false, value: "Not sure yet" });
+    pkgOptions.forEach(function (o) {
+      var lab = document.createElement("label");
+      lab.className = "pkgopt";
+      lab.innerHTML = '<input type="radio" name="pkg" value="' + o.id + '">' +
+        '<span class="pkgopt__box">' +
+        '<span class="pkgopt__tier">' + o.tier + (o.rec ? ' <span class="pkgopt__rec">' + (PK.recommendedLabel || "Recommended") + "</span>" : "") + "</span>" +
+        '<span class="pkgopt__name">' + o.name + "</span>" +
+        '<span class="pkgopt__price">' + o.price + "</span></span>";
+      wrap.appendChild(lab);
+    });
+    $all('input[name="pkg"]').forEach(function (r) {
+      r.addEventListener("change", function () { onPackage(r.value, true); saveDraft(); });
+    });
+  }
+  function pkgById(id) { return pkgOptions.filter(function (o) { return o.id === id; })[0]; }
+  function onPackage(id, fromUser) {
+    var o = pkgById(id);
+    var note = $("#pkg-note");
+    if (!o) { if (note) note.textContent = ""; return; }
+    // The three packages are travel commercials.
+    if (o.commercial) {
+      var c = $('.type input[data-service="commercial"]');
+      if (c && !c.checked) { c.checked = true; $("#type-err").textContent = ""; }
+    }
+    if (note) note.textContent = o.commercial ? (PK.sharedNote || "") : (o.id === "custom" ? PK.custom.copy : "");
+    updateChapters();
+  }
+  // Choosing a series or storytelling production moves a package choice to Custom Production.
+  $all('input[name="Production type"]').forEach(function (r) {
+    r.addEventListener("change", function () {
+      var sel = $('input[name="pkg"]:checked');
+      if (!sel) return;
+      var o = pkgById(sel.value);
+      if (o && o.commercial && r.value !== "Custom Travel Commercial" && r.value !== "Help Me Decide") {
+        var cu = $('input[name="pkg"][value="custom"]');
+        if (cu) { cu.checked = true; onPackage("custom"); }
+      }
+    });
+  });
+
+  // Preselect from the portfolio button (?service=... or ?package=...)
   function preselect() {
-    var svc = new URLSearchParams(location.search).get("service");
-    if (!svc) return;
-    var r = $('.type input[data-service="' + svc + '"]');
-    if (r) r.checked = true;
+    var q = new URLSearchParams(location.search);
+    var svc = q.get("service");
+    if (svc) {
+      var r = $('.type input[data-service="' + svc + '"]');
+      if (r) r.checked = true;
+    }
+    var pk = q.get("package");
+    if (pk) {
+      var pr = $('input[name="pkg"][value="' + pk.replace(/[^a-z]/gi, "") + '"]');
+      if (pr) { pr.checked = true; onPackage(pr.value); }
+    }
   }
 
   /* ---------------- validation ---------------- */
@@ -174,6 +235,8 @@
     $all(".field__input").forEach(function (i) { data[i.id] = i.value; });
     var t = $('input[name="Production type"]:checked');
     data.type = t ? t.value : "";
+    var pk = $('input[name="pkg"]:checked');
+    data.pkg = pk ? pk.value : "";
     data.platforms = platformBoxes.filter(function (b) { return b.checked; }).map(function (b) { return b.value; });
     data.dateFlex = dateFlex.checked;
     data.budgetUnsure = budgetUnsure.checked;
@@ -191,6 +254,7 @@
     if (!d) return;
     Object.keys(d).forEach(function (k) { var el = document.getElementById(k); if (el && "value" in el && typeof d[k] === "string") el.value = d[k]; });
     if (d.type) { var r = $('input[name="Production type"][value="' + d.type + '"]'); if (r) r.checked = true; }
+    if (d.pkg) { var pr = $('input[name="pkg"][value="' + d.pkg + '"]'); if (pr) { pr.checked = true; onPackage(d.pkg); } }
     platformBoxes.forEach(function (b) { b.checked = (d.platforms || []).indexOf(b.value) > -1; });
     dateFlex.checked = !!d.dateFlex; dateInput.disabled = dateFlex.checked;
     budgetUnsure.checked = !!d.budgetUnsure; budgetInput.disabled = budgetUnsure.checked;
@@ -281,6 +345,11 @@
     var dParts = dateInput.value.split("-");
     $("#f-date-out").value = dateFlex.checked ? "Flexible" : (dParts.length === 3 ? (+dParts[1]) + "/" + (+dParts[2]) + "/" + dParts[0] : "");
     $("#f-budget-out").value = budgetUnsure.checked ? "Not sure yet" : budgetInput.value.trim();
+    // Package and the price shown to the visitor at the moment they sent it.
+    var pkSel = $('input[name="pkg"]:checked');
+    var pkO = pkSel ? pkgById(pkSel.value) : null;
+    $("#f-package").value = pkO ? (pkO.value || pkO.name) : "Not sure yet";
+    $("#f-package-price").value = pkO && pkO.id !== "unsure" ? pkO.price : "";
 
     var draft = collect();
     var fp = fingerprint(draft);
@@ -350,6 +419,7 @@
     $("#done-summary").innerHTML =
       "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
       "<dt>Production</dt><dd>" + esc(d.type) + "</dd>" +
+      ($("#f-package").value && $("#f-package").value !== "Not sure yet" ? "<dt>Package</dt><dd>" + esc($("#f-package").value) + "</dd>" : "") +
       "<dt>Business</dt><dd>" + esc(d["f-business"]) + "</dd>";
 
     var note = $("#done-preview");
@@ -384,6 +454,7 @@
 
   buildReel();
   paintTypes();
+  buildPackages();
   restoreDraft();
   preselect();
   watchChapters();

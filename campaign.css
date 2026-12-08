@@ -300,22 +300,39 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cu-reveal.is-in > .wrap > :nth-child(4) { transition-delay: 1.5s; }
 .cu-reveal.is-in > .wrap > :nth-child(5) { transition-delay: 1.7s; }
 .cu-reveal.is-in > .wrap > :nth-child(n+6) { transition-delay: 1.9s; }
-.cu-reveal__total { margin: 0 0 28px; }
-.cu-reveal__num { display: block; font-family: var(--serif); font-size: clamp(4.5rem, 14vw, 12rem); line-height: 1.15; padding: 0 0.04em 0.04em; color: transparent; -webkit-text-stroke: 1.5px var(--ivory); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
-.cu-reveal__words { display: block; margin-top: 26px; font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
+.cu-reveal__total { margin: 0 0 clamp(26px, 3vw, 40px); }
+/* The $797 is the original value: smaller, outlined, quieter, and struck through in red. */
+.cu-reveal__num { display: inline-block; font-family: var(--serif); font-size: clamp(3.4rem, 8vw, 6.75rem); line-height: 1.15; padding: 0 0.1em 0.04em; color: transparent; -webkit-text-stroke: 1.25px rgba(245,240,232,0.62); font-variant-numeric: tabular-nums; letter-spacing: -0.02em; --strike-delay: 1.8s; }
+.cu-reveal__words { display: block; margin-top: 14px; color: var(--muted); font-size: clamp(13px, 1.3vw, 16px); font-weight: 600; letter-spacing: 0.26em; text-transform: uppercase; }
 .cu-reveal__lead { font-family: var(--serif); font-size: clamp(1.7rem, 3.6vw, 3.2rem); line-height: 1.1; margin: 0; text-transform: uppercase; }
 .cu-reveal__lead span { display: block; color: var(--muted); font-size: 0.62em; margin-top: 8px; letter-spacing: 0.06em; }
-/* Playfair's old-style 9s drop well below the baseline. background-clip:text only paints inside the box,
-   so the box is kept taller than the ink (about 1.0em with the tails) on every screen size. */
-.cu-reveal__price { margin: clamp(6px, 1.4vw, 18px) 0 clamp(18px, 2.6vw, 34px); line-height: 1; }
+/* Playfair's old-style 9s drop well below the baseline (ink runs 0.84em above to 0.15em below it).
+   background-clip:text only paints inside the box, so line-height 1 plus 0.12em bottom padding keeps
+   the box (1.12em) taller than the ink at every size. The size also follows screen height so the
+   struck $797 and the full $99 share one screen on a laptop. */
+.cu-reveal__price { margin: clamp(0px, 0.6vw, 10px) 0 clamp(14px, 2vw, 30px); line-height: 1; }
 .cu-reveal__price span {
-  display: inline-block; font-family: var(--serif); font-size: clamp(7rem, 26vw, 22rem); letter-spacing: -0.03em;
-  line-height: 1.2; padding: 0.04em 0.08em 0.16em; overflow: visible;
+  display: inline-block; font-family: var(--serif); font-size: clamp(9.5rem, min(38vw, 50vh), 30rem); letter-spacing: -0.03em;
+  line-height: 1; padding: 0 0.08em 0.12em; overflow: visible;
   background: linear-gradient(100deg, #a8844a 0%, #f3dfb1 22%, #d4b478 40%, #8a6a33 58%, #f3dfb1 78%, #d4b478 100%);
   background-size: 220% 100%; -webkit-background-clip: text; background-clip: text; color: transparent;
-  filter: drop-shadow(0 0 60px rgba(212,180,120,0.35));
+  filter: drop-shadow(0 0 70px rgba(212,180,120,0.4));
 }
 .cu-reveal.is-in .cu-reveal__price span { animation: shimmer 6s ease-in-out 2s infinite; }
+/* Red editorial strike: draws across the old value, holds, wipes away, and draws again. */
+.cu-strike { position: relative; }
+.cu-strike::after {
+  content: ""; position: absolute; left: -5%; right: -5%; top: 55%; height: max(2px, 0.045em); margin-top: max(-1px, -0.0225em); border-radius: 2px;
+  background: linear-gradient(90deg, rgba(196,44,52,0) 0%, #c42c34 9%, #d8424a 50%, #c42c34 91%, rgba(196,44,52,0) 100%);
+  box-shadow: 0 0 14px rgba(214,58,66,0.45);
+  transform: rotate(-12deg); clip-path: inset(-20px 100% -20px 0); pointer-events: none;
+}
+.is-in .cu-strike::after { animation: strike 7s cubic-bezier(0.7, 0, 0.2, 1) var(--strike-delay, 1s) infinite both; }
+@keyframes strike {
+  0% { clip-path: inset(-20px 100% -20px 0); }
+  12%, 80% { clip-path: inset(-20px 0 -20px 0); }
+  90%, 100% { clip-path: inset(-20px 0 -20px 100%); }
+}
 @keyframes shimmer { 0%, 100% { background-position: 0% 0; } 50% { background-position: 100% 0; } }
 .cu-reveal__rate { margin: 0 0 8px; font-size: clamp(14px, 1.5vw, 18px); font-weight: 700; letter-spacing: 0.3em; text-transform: uppercase; color: var(--gold); }
 .cu-reveal__five { font-family: var(--serif); font-style: italic; font-size: clamp(1.3rem, 2.4vw, 2rem); margin: 0 0 40px; }
@@ -485,6 +502,7 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
   .cu-checks li::after { transform: rotate(45deg) scale(1) !important; transition: none !important; }
   .cu-check svg { stroke-dashoffset: 0 !important; animation: none !important; }
   .cu-stack__card, .cu-stack__graphic, .cu-tl__screen img, .cu-tl__head, .cu-hero__scroll-line, .cu-reveal__price span { animation: none !important; }
+  .cu-strike::after { animation: none !important; clip-path: none !important; }
   .cu-plan ol::before { transform: none !important; transition: none !important; }
 }
 
@@ -521,13 +539,13 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cuf__item { font-family: var(--serif); font-size: 1.15rem; line-height: 1.2; }
 .cuf__item small { display: block; font-family: var(--sans); font-size: 12.5px; color: var(--faint); margin-top: 2px; }
 .cuf__val { font-size: 12px; font-weight: 700; letter-spacing: 0.16em; color: var(--gold); white-space: nowrap; }
-.cuf__total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin: 26px 0 8px; }
-.cuf__worth { font-size: 12.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
-.cuf__worth b { font-family: var(--serif); font-size: 2.2rem; letter-spacing: 0; color: var(--ivory); font-weight: 400; margin-right: 8px; -webkit-text-stroke: 0; }
-.cuf__price { display: flex; align-items: baseline; gap: 14px; margin: 0; }
-.cuf__price span { font-size: 12px; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); max-width: 120px; line-height: 1.35; text-align: right; }
-.cuf__price b { font-family: var(--serif); font-weight: 400; font-size: clamp(3.6rem, 7vw, 6rem); line-height: 1.2; display: inline-block; padding: 0.02em 0.06em 0.14em; background: linear-gradient(100deg, #a8844a, #f3dfb1 35%, #d4b478 55%, #8a6a33 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.cuf__rate { font-size: 11.5px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--gold); margin: 0 0 22px; text-align: right; }
+.cuf__total { display: flex; flex-direction: column; align-items: flex-start; gap: 0; margin: 30px 0 4px; }
+.cuf__worth { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 14px; margin: 0; font-size: 12px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--faint); }
+.cuf__worth b { display: inline-block; font-family: var(--serif); font-size: clamp(2rem, 3vw, 2.5rem); line-height: 1.15; padding: 0 0.1em; letter-spacing: 0; color: transparent; -webkit-text-stroke: 1px rgba(245,240,232,0.62); font-weight: 400; --strike-delay: 1.4s; }
+.cuf__price { display: flex; align-items: center; flex-wrap: wrap; gap: 0 22px; margin: 6px 0 0; }
+.cuf__price span { order: -1; font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); max-width: 110px; line-height: 1.4; }
+.cuf__price b { font-family: var(--serif); font-weight: 400; font-size: clamp(7rem, 16vw, 11.5rem); letter-spacing: -0.03em; line-height: 1.2; display: inline-block; padding: 0.02em 0.06em 0.14em; margin-left: -0.06em; filter: drop-shadow(0 0 40px rgba(212,180,120,0.35)); background: linear-gradient(100deg, #a8844a, #f3dfb1 35%, #d4b478 55%, #8a6a33 80%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cuf__rate { font-size: 12px; font-weight: 700; letter-spacing: 0.28em; text-transform: uppercase; color: var(--gold); margin: 0 0 26px; }
 .cuf__act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 10px; }
 .cuf__more { font-size: 13px; color: var(--muted); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 2px; }
 .cuf__more:hover { color: var(--gold); border-color: var(--gold); }
@@ -538,7 +556,6 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 @media (max-width: 900px) {
   .cuf__grid { grid-template-columns: 1fr; }
   .cuf__visual { position: relative; top: auto; height: 120vw; max-height: 600px; min-height: 0; margin-bottom: 30px; }
-  .cuf__rate { text-align: left; }
 }
 @media (prefers-reduced-motion: reduce) {
   .cuf__photo, .cuf__list li { transition: none !important; opacity: 1 !important; }

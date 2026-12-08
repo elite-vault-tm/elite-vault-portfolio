@@ -24,7 +24,7 @@ window.CAMPAIGN_CONFIG = {
       id: "commercial",
       name: "The Experience Commercial",
       value: 399,
-      detail: "One personalized 15–30 second commercial featuring your existing travel content, customized business branding and booking information.",
+      detail: "A personalized 15–30 second commercial featuring your existing travel photos and videos, animated captions, background music, customized business branding and a compelling booking CTA. Standard voiceover narration is included when appropriate to enhance your story.",
       short: "One cinematic commercial"
     },
     {

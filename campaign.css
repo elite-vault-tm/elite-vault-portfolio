@@ -137,6 +137,9 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cu-roll__q { font-family: var(--serif); font-size: clamp(1.45rem, 2.1vw, 2rem); line-height: 1.18; color: var(--ivory); }
 .cu-roll__copy .cu-checks { color: var(--text); }
 .cu-roll__after { padding-top: clamp(40px, 5vw, 70px); padding-bottom: clamp(60px, 7vw, 100px); }
+.cu-roll__statement { text-align: center; font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.03em; font-size: clamp(1.15rem, 2.2vw, 1.85rem); line-height: 1.25; max-width: 30ch; margin: 0 auto 0.9em; color: var(--text); }
+.cu-roll__statement em { display: block; font-style: normal; color: var(--gold); }
+.cu-svc__detail + .cu-svc__detail { margin-top: 0.6em; }
 .cu-roll__imagine { text-align: center; font-family: var(--serif); text-transform: uppercase; letter-spacing: 0.04em; font-size: clamp(1.4rem, 3vw, 2.6rem); line-height: 1.1; margin: 0; }
 .cu-roll__imagine em { color: var(--gold); }
 .cu-disclose { margin: 30px auto 0; max-width: 720px; text-align: center; font-size: 13px; color: rgba(245,240,232,0.5); border-top: 1px solid var(--line); padding-top: 22px; }
@@ -168,9 +171,6 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 .cu-svc__detail { color: var(--muted); margin: 0; max-width: 660px; font-size: 1.05rem; }
 .cu-svc__lead { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--text); }
 .cu-svc__detail + .cu-svc__lead { margin-top: 16px; }
-.cu-svc__styles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 660px; }
-.cu-svc__styles li { padding: 12px 14px 12px 36px; position: relative; border: 1px solid rgba(212,180,120,0.35); border-radius: 8px; font-size: 14px; color: var(--text); line-height: 1.45; }
-.cu-svc__styles li::before { content: "\2726"; position: absolute; left: 14px; top: 12px; color: var(--gold); font-size: 11px; }
 .cu-svc__fine { margin: 10px 0 0; font-size: 13px; color: var(--faint); }
 .cu-svc__value { margin: 8px 0 0; text-align: right; white-space: nowrap; line-height: 1; }
 .cu-svc__value b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--gold); }
@@ -326,7 +326,8 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
     transform: translateY(140%); transition: transform 0.5s var(--ease);
   }
   .cu-bar.is-on { transform: none; }
-  .cu-bar .btn { min-height: 44px; padding-inline: 18px; font-size: 11px; border-radius: 999px; }
+  .cu-bar .btn { min-height: 44px; padding-inline: 14px; font-size: 10.5px; letter-spacing: 0.08em; white-space: nowrap; border-radius: 999px; flex: 0 1 auto; min-width: 0; }
+  .cu-bar__price { white-space: nowrap; flex: 0 0 auto; }
   .cu-bar__price { display: flex; flex-direction: column; line-height: 1.1; font-size: 10.5px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
   .cu-bar__price b { font-family: var(--serif); font-size: 1.5rem; letter-spacing: 0; color: var(--gold); font-weight: 400; }
   .footer--cu { padding-bottom: calc(110px + env(safe-area-inset-bottom)); }
@@ -355,8 +356,7 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
   .cu-svc__body { grid-column: 2; }
   .cu-svc__tick { grid-row: 1 / span 2; width: 40px; height: 40px; }
   .cu-svc__tick svg { width: 20px; height: 20px; }
-  .cu-svc__styles { grid-template-columns: minmax(0, 1fr); }
-  .cu-graphics { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px var(--gutter) 10px; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
+    .cu-graphics { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px var(--gutter) 10px; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
   .cu-graphics::-webkit-scrollbar { display: none; }
   .cu-g-btn { flex: 0 0 min(66vw, 300px); scroll-snap-align: center; }
   .cu-g-btn:hover { transform: none; }

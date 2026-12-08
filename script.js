@@ -173,6 +173,135 @@
     return btn;
   }
 
+  /* ---------------- PACKAGES ----------------
+     Built from packages.js. Each package shows its finished videos as
+     frames: videos carried over from the previous package sit back,
+     the new video in each package steps forward in gold.            */
+  function packagePrice(p, cfg) {
+    if (p.id === "teaser" && cfg.foundingOffer && cfg.foundingOffer.active) {
+      return { amount: p.foundingPrice, from: false, offer: true };
+    }
+    if (p.id === "teaser") {
+      return p.regularPrice ? { amount: p.regularPrice.replace(/^Starting at\s*/i, ""), from: /^Starting at/i.test(p.regularPrice), offer: false }
+                            : { amount: "Custom quote", from: false, offer: false, quote: true };
+    }
+    return { amount: p.price, from: !!p.startingAt, offer: false };
+  }
+
+  function renderPackages() {
+    var cfg = window.PACKAGES_CONFIG;
+    var stage = $("#pk-stage");
+    if (!cfg || !stage) return;
+    var art = videos.filter(function (v) { return v.category === "commercial"; })[0] || videos[0];
+    var tabs = $("#pk-tabs");
+    var prevCount = 0;
+
+    cfg.packages.forEach(function (p, i) {
+      var price = packagePrice(p, cfg);
+      var card = el("li", "pk pk--" + p.id + (p.recommended ? " pk--recommended" : "") + " reveal");
+      card.id = "pk-" + p.id;
+      card.style.setProperty("--i", i);
+      card.setAttribute("aria-labelledby", "pk-name-" + p.id);
+
+      // The frames: one per finished video.
+      var frames = el("div", "pk__frames");
+      frames.setAttribute("aria-hidden", "true");
+      p.videos.forEach(function (vid, j) {
+        var isNew = j >= prevCount;
+        var f = el("div", "pk-frame pk-frame--" + vid.length + (isNew ? " is-new" : " is-carried"));
+        f.style.setProperty("--j", j);
+        if (art) f.appendChild(buildCover(art, { decorative: true, size: "mini" }));
+        f.appendChild(el("span", "pk-frame__cap",
+          '<span class="pk-frame__len">' + (vid.upTo ? "up to " : "") + esc(vid.length) + "</span>" +
+          '<span class="pk-frame__kind">' + esc(vid.label) + "</span>"));
+        if (isNew && i > 0) f.appendChild(el("span", "pk-frame__new", "New"));
+        frames.appendChild(f);
+      });
+      prevCount = p.videos.length;
+      card.appendChild(el("div", "pk__stage", "")).appendChild(frames);
+
+      var body = el("div", "pk__body");
+      body.appendChild(el("p", "pk__tier", esc(p.tier) +
+        (price.offer ? ' <span class="pk__flag">' + esc(cfg.foundingOffer.label) + "</span>" : "") +
+        (p.recommended ? ' <span class="pk__flag pk__flag--rec">' + esc(cfg.recommendedLabel || "Recommended") + "</span>" : "")));
+      var name = el("h3", "pk__name", esc(p.name));
+      name.id = "pk-name-" + p.id;
+      body.appendChild(name);
+      body.appendChild(el("p", "pk__price" + (price.quote ? " pk__price--quote" : ""),
+        (price.from ? '<span class="pk__from">Starting at</span>' : "") + '<span class="pk__amt">' + esc(price.amount) + "</span>"));
+      if (price.offer) body.appendChild(el("p", "pk__offer", esc(cfg.foundingOffer.note)));
+      body.appendChild(el("p", "pk__summary", esc(p.summary)));
+
+      var pips = p.videos.map(function (v, j) { return '<span class="pk__pip' + (j === p.videos.length - 1 ? " is-new" : "") + '"></span>'; }).join("");
+      body.appendChild(el("p", "pk__total", '<span class="pk__pips" aria-hidden="true">' + pips + "</span>" + esc(p.total)));
+
+      if (p.includesFrom) body.appendChild(el("p", "pk__inherit", "Everything in " + esc(p.includesFrom) + ", plus"));
+      var list = el("ul", "pk__list");
+      p.features.forEach(function (f) { list.appendChild(el("li", "", esc(f))); });
+      if (p.revisions) list.appendChild(el("li", "", esc(p.revisions)));
+      body.appendChild(list);
+
+      var cta = el("a", "btn " + (p.recommended ? "btn--gold" : "btn--line") + " pk__cta",
+        esc(p.cta) + ' <span aria-hidden="true" class="arrow">&rarr;</span>');
+      cta.href = "inquiry.html?package=" + encodeURIComponent(p.id);
+      body.appendChild(cta);
+      card.appendChild(body);
+      stage.appendChild(card);
+
+      if (tabs) {
+        var t = el("button", "pk-tabs__tab" + (i === 0 ? " is-active" : ""),
+          '<span class="pk-tabs__tier">' + esc(p.tier) + "</span>" +
+          '<span class="pk-tabs__name">' + esc(p.name.replace(/^The /, "")) + "</span>" +
+          '<span class="pk-tabs__price">' + (price.from ? "From " : "") + esc(price.amount) + "</span>");
+        t.type = "button";
+        t.setAttribute("aria-controls", card.id);
+        t.addEventListener("click", function () {
+          stage.scrollTo({ left: card.offsetLeft - stage.offsetLeft, behavior: reduceMotion ? "auto" : "smooth" });
+        });
+        tabs.appendChild(t);
+      }
+    });
+
+    // Mobile: keep the tab strip in step with the swipeable cards.
+    if (tabs) {
+      var tabEls = $all(".pk-tabs__tab", tabs);
+      var cards = $all(".pk", stage);
+      stage.addEventListener("scroll", function () {
+        var mid = stage.scrollLeft + stage.clientWidth / 2, best = 0;
+        cards.forEach(function (c, k) { if (c.offsetLeft - stage.offsetLeft <= mid) best = k; });
+        tabEls.forEach(function (t, k) { t.classList.toggle("is-active", k === best); });
+      }, { passive: true });
+    }
+
+    var shared = $("#pk-shared");
+    if (shared && cfg.sharedNote) shared.innerHTML = '<span class="pk-shared__mark" aria-hidden="true"></span>' + esc(cfg.sharedNote);
+
+    var custom = $("#pk-custom");
+    if (custom && cfg.custom) {
+      var reel = el("div", "pk-custom__reel");
+      reel.setAttribute("aria-hidden", "true");
+      videos.filter(function (v) { return v.category === "travel-chronicles"; }).slice(0, 3).forEach(function (v) {
+        reel.appendChild(buildCover(v, { decorative: true, size: "mini" }));
+      });
+      custom.appendChild(reel);
+      custom.appendChild(el("div", "pk-custom__text",
+        '<p class="pk__tier">Beyond the Packages</p>' +
+        '<h3 class="pk-custom__name">' + esc(cfg.custom.name) + "</h3>" +
+        "<p>" + esc(cfg.custom.copy) + "</p>"));
+      var cc = el("div", "pk-custom__act",
+        '<p class="pk__price pk__price--quote"><span class="pk__amt">' + esc(cfg.custom.priceLabel) + "</span></p>");
+      var ca = el("a", "btn btn--line", esc(cfg.custom.cta) + ' <span aria-hidden="true" class="arrow">&rarr;</span>');
+      ca.href = "inquiry.html?package=custom";
+      cc.appendChild(ca);
+      custom.appendChild(cc);
+    }
+
+    var terms = $("#pk-terms");
+    if (terms && cfg.terms) {
+      cfg.terms.forEach(function (t) { terms.appendChild(el("li", "", esc(t))); });
+    }
+  }
+
   /* ---------------- HERO ---------------- */
   function renderHero() {
     var mount = $("#hero-feature");
@@ -604,6 +733,7 @@
   renderSeries();
   renderStorytelling();
   renderAbout();
+  renderPackages();
   renderFooter();
   initPlayer();
   initNav();

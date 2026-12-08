@@ -152,6 +152,14 @@
               </label>
             </div>
             <p class="field__error" id="type-err"></p>
+
+            <div class="pkg" id="pkg-block">
+              <p class="choices__label" id="pkg-label">Interested in an introductory package? <span class="opt">(optional)</span></p>
+              <div class="pkgs" id="pkgs" role="radiogroup" aria-labelledby="pkg-label"></div>
+              <p class="pkg__note" id="pkg-note"></p>
+              <input type="hidden" name="Selected package" id="f-package">
+              <input type="hidden" name="Advertised starting price" id="f-package-price">
+            </div>
           </fieldset>
 
           <!-- 03 -->
@@ -259,6 +267,7 @@
 
   <script src="site-config.js"></script>
   <script src="videos.js"></script>
+  <script src="packages.js"></script>
   <script src="inquiry.js"></script>
 </body>
 </html>

@@ -258,3 +258,28 @@ textarea.field__input { resize: vertical; min-height: 56px; line-height: 1.55; }
   .line__in, .rise, .done__rise, .chapter, .done__frame { opacity: 1 !important; transform: none !important; animation: none !important; }
   .done__frame { opacity: 0.3 !important; }
 }
+
+/* ---------- introductory packages (chapter 02) ---------- */
+.pkg { margin-top: clamp(32px, 4vw, 48px); }
+.pkgs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.pkgopt { position: relative; cursor: pointer; display: block; }
+.pkgopt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.pkgopt__box {
+  display: flex; flex-direction: column; gap: 4px; height: 100%; min-height: 108px; padding: 16px 16px 14px;
+  border: 1px solid var(--line-strong); transition: border-color 0.3s var(--ease), background 0.3s var(--ease);
+}
+.pkgopt__tier { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 9.5px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); }
+.pkgopt__rec { color: var(--black); background: var(--gold); padding: 2px 6px; letter-spacing: 0.14em; font-size: 8.5px; }
+.pkgopt__name { font-family: var(--serif); font-size: 1.12rem; line-height: 1.15; color: var(--text); }
+.pkgopt__price { margin-top: auto; padding-top: 8px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.pkgopt:hover .pkgopt__box { border-color: var(--text); }
+.pkgopt input:checked + .pkgopt__box { border-color: var(--gold); background: rgba(212,180,120,0.08); }
+.pkgopt input:checked + .pkgopt__box .pkgopt__price { color: var(--gold); }
+.pkgopt input:focus-visible + .pkgopt__box { outline: 2px solid var(--gold); outline-offset: 3px; }
+.pkg__note { margin: 14px 0 0; font-size: 0.88em; color: var(--faint); min-height: 1.4em; }
+@media (max-width: 600px) {
+  .pkgs { grid-template-columns: 1fr; gap: 8px; }
+  .pkgopt__box { min-height: 0; display: grid; grid-template-columns: 1fr auto; align-items: end; column-gap: 12px; }
+  .pkgopt__tier { grid-column: 1 / -1; }
+  .pkgopt__price { margin: 0; padding: 0; text-align: right; }
+}

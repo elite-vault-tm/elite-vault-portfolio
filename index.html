@@ -31,6 +31,7 @@
   <link rel="preconnect" href="https://i.ytimg.com">
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="packages.css">
 
   <script type="application/ld+json">
   {
@@ -55,6 +56,7 @@
       <nav class="nav__links" aria-label="Primary">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
         <a class="nav__cta" href="inquiry.html">Let's Create</a>
@@ -69,6 +71,7 @@
       <nav aria-label="Mobile">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
+        <a href="#packages">Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
         <a href="inquiry.html" class="mobile-menu__cta">Let's Create</a>
@@ -288,10 +291,32 @@
     </section>
 
     <!-- ================= 7. PROCESS ================= -->
+    <section class="section packages" id="packages" aria-labelledby="packages-title">
+      <div class="packages__glow" aria-hidden="true"></div>
+      <div class="wrap">
+        <header class="section-head section-head--split reveal">
+          <div>
+            <p class="label"><span class="label__num">06</span> Production Packages</p>
+            <h2 class="section-title" id="packages-title">Your Trip. Your Story. <em>Your Package.</em></h2>
+          </div>
+          <div class="section-head__copy">
+            <p>Whether you need a quick promotional teaser or a complete video campaign, choose the creative production package that fits your travel business.</p>
+          </div>
+        </header>
+
+        <div class="pk-tabs" id="pk-tabs" role="tablist" aria-label="Packages"></div>
+        <ol class="pk-stage" id="pk-stage"></ol>
+        <p class="pk-shared reveal" id="pk-shared"></p>
+
+        <div class="pk-custom reveal" id="pk-custom"></div>
+        <ul class="pk-terms reveal" id="pk-terms" aria-label="Production terms"></ul>
+      </div>
+    </section>
+
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <header class="process__head reveal">
-          <p class="label label--dark"><span class="label__num">06</span> From Idea to Screen</p>
+          <p class="label label--dark"><span class="label__num">07</span> From Idea to Screen</p>
           <h2 class="section-title" id="process-title">No Filming. No Complicated AI Tools. <em>No Extra Job for You.</em></h2>
           <div class="process__intro">
             <p>You've got clients to take care of and trips to book. You don't need to become a video producer, too.</p>
@@ -333,7 +358,7 @@
           <!-- Filled by script.js: portrait if supplied, otherwise a typographic panel -->
         </div>
         <div class="about__text reveal">
-          <p class="label"><span class="label__num">07</span> Meet Your Creative Partner</p>
+          <p class="label"><span class="label__num">08</span> Meet Your Creative Partner</p>
           <h2 class="section-title" id="about-title">I Understand Your Business Because <em>I'm in It, Too.</em></h2>
           <p class="lede">I'm Sabrina Nichols Johnson, the creative force behind The Elite Vault and the owner of Elite Tripps.</p>
           <p>As a travel professional and AI video creator, I understand what it's like to promote group trips, answer endless questions and try to communicate the excitement of a vacation through a screen.</p>
@@ -399,6 +424,7 @@
 
   <script src="site-config.js"></script>
   <script src="videos.js"></script>
+  <script src="packages.js"></script>
   <script src="script.js"></script>
 </body>
 </html>

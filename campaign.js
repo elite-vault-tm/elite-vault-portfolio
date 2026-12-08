@@ -24,14 +24,14 @@ window.CAMPAIGN_CONFIG = {
       id: "commercial",
       name: "The Experience Commercial",
       value: 399,
-      detail: "One personalized 15 to 30 second cinematic travel commercial using your existing travel content, customized branding, licensed background music and a compelling call to action.",
+      detail: "One personalized 15–30 second commercial featuring your existing travel content, customized branding and booking CTA.",
       short: "One cinematic commercial"
     },
     {
       id: "refresh",
       name: "The Campaign Refresh Bundle",
       value: 199,
-      detail: "Five coordinated promotional graphics.",
+      detail: "Customized with your business branding, trip details and booking information.",
       short: "Five custom promotional graphics",
       graphics: [
         { name: "The First Look", job: "Destination introduction" },
@@ -45,20 +45,17 @@ window.CAMPAIGN_CONFIG = {
       id: "ready",
       name: "The Ready-to-Post Collection",
       value: 99,
-      detail: "Six customized social media captions and one strategic campaign posting plan.",
+      detail: "Six personalized captions and a strategic posting plan designed specifically for your existing travel campaign.",
       short: "Six customized captions and one strategic posting plan"
     },
     {
       id: "session",
       name: "The Private Campaign Strategy Session",
       value: 100,
-      detail: "One private, 30-minute, one-on-one session with me after delivery to discuss how to strategically use your new marketing assets.",
+      detail: "A private 30-minute, one-on-one session with me to discuss how to strategically use your completed marketing assets.",
       short: "One private 30-minute strategy session"
     }
   ],
-
-  // The optional AI Motion Upgrade (starting at an additional $50) is offered
-  // through the application form, not on the landing page.
 
   barbados: {
     youtubeId: "JM9MiDoTi8k",

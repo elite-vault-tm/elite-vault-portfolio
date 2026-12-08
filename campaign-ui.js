@@ -144,12 +144,13 @@
     C.deliverables.forEach(function (d) {
       var item = $('.cu-svc[data-item="' + d.id + '"]');
       if (!item) return;
-      $("[data-value]", item).textContent = money(d.value) + " Value";
-      $("[data-name]", item).textContent = d.name;
-      $("[data-detail]", item).textContent = d.detail;
+      $("[data-value]", item).innerHTML = "<b>" + money(d.value) + "</b> <span>Value</span>";
       var g = $("[data-graphics]", item);
       if (g && d.graphics) g.innerHTML = d.graphics.map(function (x) { return "<span>" + esc(x.name) + "</span>"; }).join("");
     });
+
+    // Each deliverable lands with its own gold checkmark as the visitor scrolls.
+    observe($all(".cu-svc"), function (n) { n.classList.add("is-in"); }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
 
     function countTo(el, from, to, ms) {
       if (!el) return;

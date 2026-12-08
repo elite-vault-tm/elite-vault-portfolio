@@ -253,8 +253,6 @@
     $("#ready-list").classList.toggle("is-invalid", !allReady);
     if (!allReady) { $("#ready-err").textContent = "All eight need to be in place for this offer. If something isn't ready yet, a regular production inquiry is the better fit."; problems.push(readyBoxes.filter(function (b) { return !b.checked; })[0]); }
     else $("#ready-err").textContent = "";
-    if (!$('input[name="AI Motion Upgrade interest"]:checked')) { $("#ai-err").textContent = "Please choose one."; problems.push($('input[name="AI Motion Upgrade interest"]')); }
-    else $("#ai-err").textContent = "";
     if (!$("#f-terms").checked) { $("#f-terms-err").textContent = "Please review and agree to the production terms."; problems.push($("#f-terms")); }
     else $("#f-terms-err").textContent = "";
     if (!$("#f-portfolio").checked) { $("#f-portfolio-err").textContent = "Portfolio permission is required for this introductory offer."; problems.push($("#f-portfolio")); }
@@ -265,7 +263,6 @@
   $all('[data-mode="upgrade"] input[type="checkbox"], [data-mode="upgrade"] input[type="radio"]').forEach(function (b) {
     b.addEventListener("change", function () {
       if (readyBoxes.every(function (x) { return x.checked; })) { $("#ready-list").classList.remove("is-invalid"); $("#ready-err").textContent = ""; }
-      if (b.name === "AI Motion Upgrade interest") $("#ai-err").textContent = "";
       if (b.id === "f-terms" && b.checked) $("#f-terms-err").textContent = "";
       if (b.id === "f-portfolio" && b.checked) $("#f-portfolio-err").textContent = "";
       saveDraft();
@@ -292,8 +289,6 @@
     data.budgetUnsure = budgetUnsure.checked;
     data.inquiryId = $("#f-inquiry-id").value;
     data.boxes = $all('[data-mode="upgrade"] input[type="checkbox"]').filter(function (b) { return b.checked; }).map(function (b) { return b.id; });
-    var ai = $('input[name="AI Motion Upgrade interest"]:checked');
-    data.ai = ai ? ai.value : "";
     return data;
   }
   function saveDraft() {
@@ -312,7 +307,6 @@
     dateFlex.checked = !!d.dateFlex; dateInput.disabled = dateFlex.checked;
     budgetUnsure.checked = !!d.budgetUnsure; budgetInput.disabled = budgetUnsure.checked;
     (d.boxes || []).forEach(function (id) { var b = document.getElementById(id); if (b) b.checked = true; });
-    if (d.ai) { var a = $('input[name="AI Motion Upgrade interest"][value="' + d.ai.replace(/"/g, "") + '"]'); if (a) a.checked = true; }
   }
 
   /* ---------------- chapter progress ---------------- */
@@ -322,7 +316,7 @@
     if (UPGRADE) {
       if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
       if (n === "2") return ["f-destination", "f-departure", "f-flyer", "f-landing", "f-booking"].every(function (id) { return document.getElementById(id).value.trim(); });
-      if (n === "3") return readyBoxes.every(function (b) { return b.checked; }) && !!$('input[name="AI Motion Upgrade interest"]:checked');
+      if (n === "3") return readyBoxes.every(function (b) { return b.checked; });
       if (n === "4") return $("#f-terms").checked && $("#f-portfolio").checked;
       return false;
     }

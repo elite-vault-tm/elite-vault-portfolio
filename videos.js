@@ -110,7 +110,7 @@ window.VIDEO_LIBRARY = [
     title: "Barbados | From Camera Roll to Commercial",
     category: "commercial",
     description:
-      "A 20-second destination commercial created entirely from original personal travel photographs. A demonstration from my own travel business, Elite Tripps\u2122. Not a client production.",
+      "A destination commercial created entirely from original personal travel photographs. A demonstration from my own travel business, Elite Tripps\u2122. Not a client production.",
     youtubeUrl: "https://youtube.com/shorts/JM9MiDoTi8k",
     coverImage: "assets/campaign/video/barbados-poster.jpg",
     coverPosition: "center",

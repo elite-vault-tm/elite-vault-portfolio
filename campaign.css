@@ -150,19 +150,33 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
 
 /* ---------- 3. four services, one campaign ---------- */
 .cu-stack { padding: clamp(80px, 9vw, 130px) 0 clamp(70px, 8vw, 110px); background: var(--black-2); border-top: 1px solid var(--line); }
-.cu-stack__title { font-family: var(--serif); font-size: clamp(2.2rem, 4.6vw, 4.2rem); line-height: 1.02; margin: 0 0 clamp(30px, 4vw, 52px); text-transform: uppercase; letter-spacing: -0.01em; text-align: center; }
-.cu-stack__title span { color: var(--gold); }
+.cu-stack__title { font-family: var(--serif); font-size: clamp(2.3rem, 6vw, 5.6rem); line-height: 1; margin: 0 auto clamp(36px, 5vw, 64px); max-width: 1100px; text-transform: uppercase; letter-spacing: -0.015em; text-align: center; text-wrap: balance; }
+.cu-stack__title span { color: var(--gold); display: block; font-style: italic; }
 .cu-services { list-style: none; margin: 0 auto; padding: 0; max-width: 1080px; border-top: 1px solid var(--line-strong); }
-.cu-svc { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 6px 22px; align-items: start; padding: clamp(22px, 2.6vw, 32px) 0; border-bottom: 1px solid var(--line-strong); }
-.cu-svc__tick { position: relative; width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(212,180,120,0.6); background: rgba(212,180,120,0.1); margin-top: 2px; }
-.cu-svc__tick::after { content: ""; position: absolute; left: 11px; top: 6px; width: 6px; height: 12px; border: solid var(--gold); border-width: 0 2px 2px 0; transform: rotate(45deg); }
-.cu-svc__name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.4rem, 2.3vw, 2rem); line-height: 1.1; margin: 0 0 8px; }
-.cu-svc__detail { color: var(--muted); margin: 0; max-width: 640px; }
-.cu-svc__value { margin: 6px 0 0; font-size: 12px; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; color: var(--gold); white-space: nowrap; }
-.cu-svc__names { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 10px 0 0; font-size: 13.5px; color: var(--text); }
+.cu-svc { display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 6px 26px; align-items: start; padding: clamp(26px, 3vw, 40px) 0; border-bottom: 1px solid var(--line-strong); }
+/* Signature moment: each deliverable rises in and its gold check draws itself. */
+.cu-svc { opacity: 0; transform: translateY(26px); transition: opacity 0.9s var(--ease), transform 0.9s var(--ease); }
+.cu-svc.is-in { opacity: 1; transform: none; }
+.cu-svc__tick { position: relative; width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--gold); background: radial-gradient(circle at 30% 30%, rgba(212,180,120,0.32), rgba(212,180,120,0.06)); transform: scale(0.4); opacity: 0; transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1) 0.2s, opacity 0.4s ease 0.2s; }
+.cu-svc__tick svg { width: 26px; height: 26px; fill: none; stroke: var(--gold); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 24; stroke-dashoffset: 24; transition: stroke-dashoffset 0.6s var(--ease) 0.6s; }
+.cu-svc.is-in .cu-svc__tick { transform: none; opacity: 1; animation: halo 1.6s ease-out 0.7s; }
+.cu-svc.is-in .cu-svc__tick svg { stroke-dashoffset: 0; }
+@keyframes halo { 0% { box-shadow: 0 0 0 0 rgba(212,180,120,0.6); } 100% { box-shadow: 0 0 0 24px rgba(212,180,120,0); } }
+.cu-svc__name { font-family: var(--serif); font-weight: 400; font-size: clamp(1.5rem, 2.8vw, 2.5rem); line-height: 1.08; margin: 4px 0 10px; text-transform: uppercase; letter-spacing: 0.01em; }
+.cu-svc__name b { font-weight: 500; color: var(--gold); font-size: 1.3em; margin-right: 0.12em; }
+.cu-svc__plus { color: var(--gold); white-space: nowrap; }
+.cu-svc__detail { color: var(--muted); margin: 0; max-width: 660px; font-size: 1.05rem; }
+.cu-svc__lead { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-size: 1.15rem; color: var(--text); }
+.cu-svc__detail + .cu-svc__lead { margin-top: 16px; }
+.cu-svc__styles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; max-width: 660px; }
+.cu-svc__styles li { padding: 12px 14px 12px 36px; position: relative; border: 1px solid rgba(212,180,120,0.35); border-radius: 8px; font-size: 14px; color: var(--text); line-height: 1.45; }
+.cu-svc__styles li::before { content: "\2726"; position: absolute; left: 14px; top: 12px; color: var(--gold); font-size: 11px; }
+.cu-svc__fine { margin: 10px 0 0; font-size: 13px; color: var(--faint); }
+.cu-svc__value { margin: 8px 0 0; text-align: right; white-space: nowrap; line-height: 1; }
+.cu-svc__value b { display: block; font-family: var(--serif); font-weight: 400; font-size: clamp(1.8rem, 3vw, 2.6rem); color: var(--gold); }
+.cu-svc__value span { display: block; margin-top: 6px; font-size: 11px; font-weight: 700; letter-spacing: 0.26em; text-transform: uppercase; color: var(--muted); }
+.cu-svc__names { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 0 0 10px; font-size: 14.5px; color: var(--text); }
 .cu-svc__names span::before { content: "\2726"; color: var(--gold); font-size: 0.7em; margin-right: 7px; vertical-align: 1px; }
-.cu-svc__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0; }
-.cu-svc__chips span { font-size: 11px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; padding: 6px 12px; border: 1px solid rgba(212,180,120,0.45); border-radius: 999px; color: var(--gold); }
 
 /* the five sample graphics: one coordinated collection */
 .cu-graphics { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(10px, 1.4vw, 18px); margin-top: clamp(20px, 2.6vw, 30px); }
@@ -334,11 +348,13 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
   .cu-roll__player { order: 1; }
   .cu-roll__copy { order: 2; }
   .cu-phone--feature { height: auto; width: min(74vw, 380px, calc((100svh - 190px) * 0.5625)); min-height: 0; }
-  .cu-svc { grid-template-columns: 30px minmax(0, 1fr); column-gap: 16px; }
-  .cu-svc__value { grid-column: 2; grid-row: 1; margin: 0 0 6px; }
+  .cu-svc { grid-template-columns: 40px minmax(0, 1fr); column-gap: 16px; }
+  .cu-svc__value { grid-column: 2; grid-row: 1; margin: 4px 0 2px; text-align: left; display: flex; align-items: baseline; gap: 10px; }
+  .cu-svc__value span { margin: 0; }
   .cu-svc__body { grid-column: 2; }
-  .cu-svc__tick { grid-row: 1 / span 2; width: 26px; height: 26px; }
-  .cu-svc__tick::after { left: 9px; top: 5px; width: 5px; height: 10px; }
+  .cu-svc__tick { grid-row: 1 / span 2; width: 40px; height: 40px; }
+  .cu-svc__tick svg { width: 20px; height: 20px; }
+  .cu-svc__styles { grid-template-columns: minmax(0, 1fr); }
   .cu-graphics { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding: 4px var(--gutter) 10px; margin-inline: calc(var(--gutter) * -1); scrollbar-width: none; }
   .cu-graphics::-webkit-scrollbar { display: none; }
   .cu-g-btn { flex: 0 0 min(66vw, 300px); scroll-snap-align: center; }
@@ -360,6 +376,8 @@ body:not(.is-loading) .cu-rise { animation: rise 1.1s var(--ease) forwards; anim
   .cu-stack__card, .cu-stack__graphic, .cu-hero__scroll-line, .cu-reveal__price span { animation: none !important; }
   .cu-strike::after { animation: none !important; clip-path: none !important; }
   .cu-g-btn { transition: none !important; }
+  .cu-svc, .cu-svc__tick { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
+  .cu-svc__tick svg { stroke-dashoffset: 0 !important; transition: none !important; }
   .cu-g-btn:hover { transform: none; }
 }
 

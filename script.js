@@ -185,6 +185,13 @@
   function renderPackages() {
     var cfg = window.PACKAGES_CONFIG;
     var stage = $("#pk-stage");
+    // Packages hidden for now (packages.js showOnSite): keep the section and its links out of sight.
+    if (cfg && cfg.showOnSite === false) {
+      var sec = $("#packages"); if (sec) sec.hidden = true;
+      $all("[data-packages-link]").forEach(function (a) { a.hidden = true; a.style.display = "none"; });
+      return;
+    }
+    var sec2 = $("#packages"); if (sec2) sec2.hidden = false;
     if (!cfg || !stage) return;
     var art = videos.filter(function (v) { return v.category === "commercial"; })[0] || videos[0];
     var tabs = $("#pk-tabs");
@@ -387,6 +394,25 @@
     }
   }
 
+  /* ---------------- ONE DESTINATION. TWO CREATIVE APPROACHES. ---------------- */
+  function renderDuo() {
+    var mount = $("#duo-mount"), box = $("#duo");
+    if (!mount || !box) return;
+    var list = videosIn("destination");
+    if (!list.length) return;
+    box.hidden = false;
+    var notes = { "barbados-camera-roll": "Included in the $99 Travel Campaign Upgrade", "barbados-narrated": "Optional narration upgrade, $50 more" };
+    list.forEach(function (v) {
+      var item = el("div", "duo__item reveal");
+      item.appendChild(buildCover(v, { size: "ep" }));
+      item.appendChild(el("p", "duo__meta",
+        '<span class="duo__tag">' + esc(v.tag || "") + "</span>" +
+        '<span class="duo__name">' + esc(v.title) + "</span>" +
+        (notes[v.id] ? '<span class="duo__offer">' + esc(notes[v.id]) + "</span>" : "")));
+      mount.appendChild(item);
+    });
+  }
+
   /* ---------------- SERIES ---------------- */
   function episodeCard(v, showNumber) {
     var item = el("div", "ep");
@@ -527,7 +553,7 @@
         "</div>" +
         '<dl class="roles">' +
           "<div><dt>Founder &amp; Creative Director</dt><dd>The Elite Vault Creative Productions</dd></div>" +
-          "<div><dt>Owner</dt><dd>Elite Tripps\u2122</dd></div>" +
+          "<div><dt>Owner</dt><dd>Elite Tripps\u00ae</dd></div>" +
         "</dl>";
     }
   }
@@ -552,7 +578,7 @@
     var bits = [];
     if (c.email) bits.push('<a href="mailto:' + esc(c.email) + '">' + esc(c.email) + "</a>");
     if (c.phone) bits.push('<a href="tel:' + esc(c.phone.replace(/[^\d+]/g, "")) + '">' + esc(c.phone) + "</a>");
-    if (c.eliteTrippsUrl) bits.push('<a href="' + esc(c.eliteTrippsUrl) + '" target="_blank" rel="noopener">Elite Tripps\u2122</a>');
+    if (c.eliteTrippsUrl) bits.push('<a href="' + esc(c.eliteTrippsUrl) + '" target="_blank" rel="noopener">Elite Tripps\u00ae</a>');
     var contact = $("#footer-contact");
     if (bits.length) contact.innerHTML = bits.join('<span aria-hidden="true"> · </span>');
     else contact.remove();
@@ -735,6 +761,7 @@
   /* ---------------- boot ---------------- */
   renderHero();
   renderCommercials();
+  renderDuo();
   renderSeries();
   renderStorytelling();
   renderAbout();

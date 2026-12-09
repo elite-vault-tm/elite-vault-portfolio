@@ -75,6 +75,12 @@ window.VIDEO_CATEGORIES = [
       "An original animated travel series bringing relatable vacation moments, group trip personalities and travel humor to life through character-driven storytelling."
   },
   {
+    id: "destination",
+    name: "One Destination. Two Creative Approaches.",
+    layout: "duo",
+    service: "commercial"
+  },
+  {
     id: "storytelling",
     name: "Creative Brand Storytelling",
     layout: "gallery",
@@ -107,18 +113,34 @@ window.VIDEO_LIBRARY = [
 
   {
     id: "barbados-camera-roll",
-    title: "Barbados | From Camera Roll to Commercial",
-    category: "commercial",
+    title: "Captioned Destination Commercial | Barbados",
+    category: "destination",
     description:
-      "A destination commercial created entirely from original personal travel photographs. A demonstration from my own travel business, Elite Tripps\u2122. Not a client production.",
+      "Music-driven storytelling built from original travel photography, with animated promotional captions and cinematic editing. The style included in The Travel Campaign Upgrade. A demonstration from my own travel business, Elite Tripps\u00ae. Not a client production.",
     youtubeUrl: "https://youtube.com/shorts/JM9MiDoTi8k",
     coverImage: "assets/campaign/video/barbados-poster.jpg",
     coverPosition: "center",
     aspectRatio: "9:16",
     featured: false,
+    order: 1,
+    tone: "#0f3b44",
+    tag: "Captioned"
+  },
+
+  {
+    id: "barbados-narrated",
+    title: "Narrated Destination Commercial | Barbados",
+    category: "destination",
+    description:
+      "Voice-led storytelling with original travel photography, background music and animated captions. The optional narration upgrade, using AI-generated voiceover. A demonstration from my own travel business, Elite Tripps\u00ae. Not a client production.",
+    youtubeUrl: "https://youtube.com/shorts/JbUikwmQJ5w",
+    coverImage: "assets/campaign/video/barbados-narrated-poster.jpg",
+    coverPosition: "center",
+    aspectRatio: "9:16",
+    featured: false,
     order: 2,
     tone: "#0f3b44",
-    tag: "Made From Original Travel Photos"
+    tag: "Narrated"
   },
 
 

@@ -12,6 +12,11 @@
 
 window.PACKAGES_CONFIG = {
 
+  // Permanent packages are hidden until the first five introductory
+  // campaigns are complete. Set to true to show them again on the
+  // portfolio and the inquiry page. Nothing below has been deleted.
+  showOnSite: false,
+
   packages: [
     {
       id: "teaser",

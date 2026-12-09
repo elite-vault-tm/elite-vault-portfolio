@@ -126,7 +126,8 @@
   }
   function buildPackages() {
     var wrap = $("#pkgs");
-    if (!PK || !wrap) { var blk = $("#pkg-block"); if (blk) blk.hidden = true; return; }
+    // Permanent packages are hidden for now (packages.js showOnSite: false).
+    if (!PK || !wrap || PK.showOnSite === false) { var blk = $("#pkg-block"); if (blk) blk.hidden = true; return; }
     PK.packages.forEach(function (p) { pkgOptions.push({ id: p.id, tier: p.tier, name: p.name, price: pkgPriceLabel(p), rec: !!p.recommended, commercial: true }); });
     if (PK.custom) pkgOptions.push({ id: "custom", tier: "Beyond the Packages", name: PK.custom.name, price: PK.custom.priceLabel, commercial: false });
     if (PK.individual) pkgOptions.push({ id: "individual", tier: "Individually", name: "Individual Services", price: "From $99", commercial: false,
@@ -414,6 +415,7 @@
       $("#f-portfolio-out").value = "Granted";
       $("#u-package").value = CAMPAIGN.packageName;
       $("#u-package-price").value = CAMPAIGN.priceLabel;
+      updateTotal();
     }
 
     var draft = collect();
@@ -429,7 +431,7 @@
 
     var data = new FormData(form);
     data.set("_subject", UPGRADE
-      ? "New Travel Campaign Upgrade Application | " + draft["f-destination"] + " | " + draft["f-business"]
+      ? "New Travel Campaign Upgrade Application | " + $("#f-total-out").value + ($("#f-narration").checked ? " with narration" : "") + " | " + draft["f-destination"] + " | " + draft["f-business"]
       : "New Elite Vault Project Inquiry | " + draft.type + " | " + draft["f-business"]);
     data.set("_replyto", draft["f-email"].trim());
     // Airtable "Submission date" column (date only, visitor's local date).
@@ -491,6 +493,7 @@
       $("#done-summary").innerHTML =
         "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
         "<dt>Offer</dt><dd>" + esc(CAMPAIGN.name) + "</dd>" +
+        "<dt>Campaign total</dt><dd>" + esc($("#f-total-out").value + ($("#f-narration").checked ? " (with narration)" : "")) + "</dd>" +
         "<dt>Destination</dt><dd>" + esc(d["f-destination"]) + "</dd>" +
         "<dt>Business</dt><dd>" + esc(d["f-business"]) + "</dd>";
       var sec = $(".done .cta-row .btn--line");
@@ -545,7 +548,7 @@
       document.title = "Apply: The Travel Campaign Upgrade | The Elite Vault Creative Productions";
       $(".inq-hero").setAttribute("aria-labelledby", "inq-title");
       var sl = $("[data-spots-line]"); if (sl) sl.textContent = SPOTS_OPEN + " of " + SPOTS_TOTAL + " spots available";
-      var names = ["You & Your Business", "Your Trip Campaign", "Campaign Ready Check", "The Terms", "Final Details"];
+      var names = ["You & Your Business", "Your Trip Campaign", "Campaign Ready Check", "Your Campaign & Terms", "Final Details"];
       $all("#chapter-list .chapters__name").forEach(function (n, i) { if (names[i]) n.textContent = names[i]; });
       $(".submit__text", submitBtn).textContent = "Submit My Application";
       var sn = $(".submit__note"); if (sn) sn.textContent = "Submitting an application doesn't charge anything or reserve a spot. Spots are secured once I approve your campaign and payment is received.";
@@ -562,11 +565,27 @@
     navItems = $all("#chapter-list li");
   }
 
+  /* ---------------- optional narration upgrade: one form, one total ---------------- */
+  function updateTotal() {
+    var box = $("#f-narration");
+    if (!box) return;
+    var n = CAMPAIGN && CAMPAIGN.narration ? CAMPAIGN.narration : { total: "$149" };
+    var base = (CAMPAIGN && CAMPAIGN.price) || "$99";
+    var total = box.checked ? n.total : base;
+    $("#addon-total").textContent = total;
+    $("#f-total-out").value = total;
+    $("#f-narration-out").value = box.checked ? "Added (+$50)" : "Not added";
+    $("#addon").classList.toggle("is-on", box.checked);
+  }
+  var narrBox = $("#f-narration");
+  if (narrBox) narrBox.addEventListener("change", updateTotal);
+
   applyMode();
   buildReel();
   paintTypes();
   buildPackages();
   restoreDraft();
+  updateTotal();
   preselect();
   watchChapters();
   updateChapters();

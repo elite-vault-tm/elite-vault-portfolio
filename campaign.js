@@ -7,32 +7,32 @@
    OPEN SPOTS are NOT set here. Change them in site-config.js
    (campaignUpgrade.spotsAvailable).
 
-   The value total is added up from the deliverables below, so the
-   headline number always matches the individual values.
+   Pricing: one $99 introductory offer. Optional narration adds $50
+   ($149 total). No comparison or "value" prices until permanent
+   pricing is set.
    ===================================================================== */
 
 window.CAMPAIGN_CONFIG = {
   name: "The Travel Campaign Upgrade",
   price: "$99",
-  priceLabel: "$99 Exclusive Introductory Rate",   // recorded with each application
+  priceLabel: "$99 Exclusive Introductory Offer",  // base price, recorded with each application
   packageName: "The Travel Campaign Upgrade",      // recorded in Airtable "Selected package"
   page: "campaign-upgrade.html",
   applyUrl: "inquiry.html?offer=upgrade",
 
+  // Optional narration upgrade. Supporting only: never as prominent as the $99.
+  narration: {
+    price: "$50",
+    total: "$149",
+    youtubeId: "JbUikwmQJ5w",
+    title: "Narrated Destination Commercial | Barbados | The Elite Vault"
+  },
+
+  // No dollar values: permanent pricing is not established yet, so the page
+  // shows what is included, not a comparison price.
   deliverables: [
-    {
-      id: "commercial",
-      name: "The Experience Commercial",
-      value: 399,
-      detail: "A personalized 15–30 second commercial featuring your existing travel photos and videos, animated captions, background music, customized business branding and a compelling booking CTA. Standard voiceover narration is included when appropriate to enhance your story.",
-      short: "One cinematic commercial"
-    },
-    {
-      id: "refresh",
-      name: "The Campaign Refresh Bundle",
-      value: 199,
-      detail: "Each graphic is customized with your business branding, confirmed trip details and booking information.",
-      short: "Five custom promotional graphics",
+    { id: "commercial", name: "1 Cinematic Travel Commercial", short: "One customized 15–30 second captioned commercial" },
+    { id: "refresh", name: "5 Custom Promotional Graphics", short: "The Campaign Refresh Bundle",
       graphics: [
         { name: "The First Look", job: "Destination introduction" },
         { name: "The Experience", job: "Trip and experience highlights" },
@@ -41,25 +41,14 @@ window.CAMPAIGN_CONFIG = {
         { name: "The Traveler Spotlight", job: "Booking celebration" }
       ]
     },
-    {
-      id: "ready",
-      name: "The Ready-to-Post Collection",
-      value: 99,
-      detail: "Six personalized, ready-to-post social media captions and one strategic posting plan created specifically for your existing travel campaign.",
-      short: "Six customized captions and one strategic posting plan"
-    },
-    {
-      id: "session",
-      name: "The Private Campaign Strategy Session",
-      value: 100,
-      detail: "One private, 30-minute, one-on-one session with me to discuss how to strategically use your completed marketing assets. The session takes place after your campaign materials have been delivered.",
-      short: "One private 30-minute strategy session"
-    }
+    { id: "captions", name: "6 Customized Social Media Captions", short: "Ready to post" },
+    { id: "plan", name: "1 Strategic Posting Plan", short: "Your recommended posting sequence and timing" },
+    { id: "session", name: "1 Private Strategy Session", short: "30 minutes, one on one, after delivery" }
   ],
 
   barbados: {
     youtubeId: "JM9MiDoTi8k",
-    title: "Barbados | From Camera Roll to Commercial",
+    title: "Captioned Destination Commercial | Barbados | The Elite Vault",
     preview: "assets/campaign/video/barbados-preview.mp4",
     poster: "assets/campaign/video/barbados-poster.jpg",
     photos: [
@@ -68,14 +57,12 @@ window.CAMPAIGN_CONFIG = {
     ]
   },
 
-  // Portrait for "Why I'm Offering This Opportunity". Leave src "" until
-  // Sabrina provides an approved professional photograph (never stock or
-  // AI-generated). Example: "assets/images/sabrina-portrait.webp"
+  // Sabrina's approved professional portrait (selected by her on 2026-12-09).
   portrait: {
-    src: "",
+    src: "assets/images/sabrina-portrait.webp",
     alt: "Sabrina Nichols Johnson, travel advisor and creative director of The Elite Vault"
   },
 
-  disclosure: "A demonstration from my own travel business, Elite Tripps™. Not a client production.",
-  soundtrackNote: "Soundtrack created for this demonstration. Travel Campaign Upgrade commercials include licensed background music. Original music is available by custom quote."
+  disclosure: "A demonstration from my own travel business, Elite Tripps®. Not a client production.",
+  soundtrackNote: "Every Travel Campaign Upgrade commercial includes background music authorized for commercial use."
 };

@@ -47,7 +47,7 @@ window.SITE_CONFIG = {
 
   /* ---------- IMAGES (optional) ----------
      Put image files in the assets/images folder, then type the path.   */
-  portraitImage: "",            // e.g. "assets/images/sabrina-portrait.jpg"
+  portraitImage: "assets/images/sabrina-portrait.webp",
   portraitAlt: "Sabrina Nichols Johnson, founder of The Elite Vault",
   logoImage: "",                // leave "" to use the typographic wordmark
 

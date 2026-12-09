@@ -19,18 +19,16 @@
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
 
   /* ---------- the numbers ---------- */
-  var TOTAL = C.deliverables.reduce(function (a, d) { return a + d.value; }, 0);
   var spotCfg = SITE.campaignUpgrade || {};
   var SPOTS_TOTAL = parseInt(spotCfg.spotsTotal, 10) || 5;
   var SPOTS_OPEN = clamp(parseInt(spotCfg.spotsAvailable, 10), 0, SPOTS_TOTAL);
   if (isNaN(SPOTS_OPEN)) SPOTS_OPEN = SPOTS_TOTAL;
   var CLOSED = SPOTS_OPEN === 0;
-  window.CAMPAIGN_STATE = { total: TOTAL, spotsOpen: SPOTS_OPEN, spotsTotal: SPOTS_TOTAL, closed: CLOSED };
+  window.CAMPAIGN_STATE = { spotsOpen: SPOTS_OPEN, spotsTotal: SPOTS_TOTAL, closed: CLOSED };
 
-  $all("[data-total]").forEach(function (n) { n.textContent = money(TOTAL); });
 
   function spotsText() {
-    return CLOSED ? "All Five Spots Are Reserved" : SPOTS_OPEN + " of " + SPOTS_TOTAL + " Spots Available";
+    return CLOSED ? "All Five Introductory Spots Have Been Claimed." : SPOTS_OPEN + " of " + SPOTS_TOTAL + " Spots Available";
   }
   $all("[data-spots-text]").forEach(function (n) { n.textContent = spotsText(); if (CLOSED) n.classList.add("is-closed"); });
   $all("[data-spots-short]").forEach(function (n) { n.textContent = CLOSED ? "Offer closed" : SPOTS_OPEN + " of " + SPOTS_TOTAL + " spots"; });
@@ -51,7 +49,7 @@
       else a.textContent = "Start a Production Inquiry";
     });
     var fin = $("#final-cta .cu-final__note");
-    if (fin) fin.textContent = "The introductory round is full. Thank you to the five advisors who joined it. You can still start a regular production inquiry anytime.";
+    if (fin) fin.textContent = "Thank you to the five advisors who joined the introductory round. For any other project, start a general creative production inquiry anytime.";
   }
 
   /* ---------- reveal on scroll ---------- */
@@ -84,9 +82,13 @@
       var phone = btn.closest(".cu-phone");
       if (!phone || phone.classList.contains("is-playing") || $("iframe", phone)) return;   // only ever one player
       var id = btn.getAttribute("data-yt");
+      // Only one commercial with sound at a time: pause any other one first.
+      $all(".cu-phone iframe").forEach(function (other) {
+        try { other.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
+      });
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
-      f.title = C.barbados.title;
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1";
+      f.title = btn.getAttribute("data-title") || C.barbados.title;
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.allowFullscreen = true;
@@ -140,11 +142,10 @@
       wirePreview(v);
     });
 
-    /* ----- four services ----- */
+    /* ----- the deliverables ----- */
     C.deliverables.forEach(function (d) {
       var item = $('.cu-svc[data-item="' + d.id + '"]');
       if (!item) return;
-      $("[data-value]", item).innerHTML = "<b>" + money(d.value) + "</b> <span>Value</span>";
       var g = $("[data-graphics]", item);
       if (g && d.graphics) g.innerHTML = d.graphics.map(function (x) { return "<span>" + esc(x.name) + "</span>"; }).join("");
     });
@@ -152,24 +153,7 @@
     // Each deliverable lands with its own gold checkmark as the visitor scrolls.
     observe($all(".cu-svc"), function (n) { n.classList.add("is-in"); }, { rootMargin: "0px 0px -12% 0px", threshold: 0 });
 
-    function countTo(el, from, to, ms) {
-      if (!el) return;
-      if (reduceMotion) { el.textContent = money(to); return; }
-      var t0 = null;
-      function tick(t) {
-        if (!t0) t0 = t;
-        var k = clamp((t - t0) / ms, 0, 1);
-        var e = 1 - Math.pow(1 - k, 3);
-        el.textContent = money(from + (to - from) * e);
-        if (k < 1) requestAnimationFrame(tick);
-      }
-      requestAnimationFrame(tick);
-    }
-    observe($all("#reveal"), function (r) {
-      r.classList.add("is-in");
-      var n = $("#reveal-total");
-      if (n && !reduceMotion) { n.textContent = "$0"; setTimeout(function () { countTo(n, 0, TOTAL, 1400); }, 150); }
-    }, { threshold: 0.25 });
+    observe($all("#reveal"), function (r) { r.classList.add("is-in"); }, { threshold: 0.25 });
 
     /* ----- sample graphics: tap to enlarge ----- */
     var lb = $("#lightbox"), stage = $("#lightbox-stage");
@@ -315,7 +299,7 @@
       var li = document.createElement("li");
       li.style.setProperty("--i", i);
       li.innerHTML = '<span class="cuf__tick" aria-hidden="true"></span><span class="cuf__item">' + esc(d.name) +
-        "<small>" + esc(d.short) + '</small></span><span class="cuf__val">' + money(d.value) + " Value</span>";
+        "<small>" + esc(d.short) + "</small></span>";
       list.appendChild(li);
     });
     if (CLOSED) cuf.classList.add("is-closed");

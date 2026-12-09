@@ -302,3 +302,14 @@ textarea.field__input { resize: vertical; min-height: 56px; line-height: 1.55; }
 .terms-box ul { margin: 0; padding: 0 18px 16px 34px; font-size: 13.5px; color: var(--muted); line-height: 1.55; }
 .terms-box li { margin-bottom: 6px; }
 @media (max-width: 700px) { .ready { grid-template-columns: 1fr; } }
+
+/* Optional narration upgrade: one checkbox, unchecked by default, live total */
+.addon { border: 1px solid var(--line-strong); border-radius: 6px; padding: 20px 22px; margin: 0 0 24px; background: rgba(212,180,120,0.04); transition: border-color 0.3s, background 0.3s; }
+.addon.is-on { border-color: rgba(212,180,120,0.6); background: rgba(212,180,120,0.08); }
+.addon__base { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 0 0 6px; font-size: 14px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+.addon__base b { font-family: var(--serif); font-weight: 400; font-size: 1.4rem; letter-spacing: 0; color: var(--gold); }
+.addon__opt span strong { display: block; font-weight: 600; color: var(--text); }
+.addon__opt span small { display: block; margin-top: 4px; font-size: 13px; color: var(--muted); }
+.addon__total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin: 18px 0 6px; padding-top: 14px; border-top: 1px solid var(--line); font-size: 13px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); }
+.addon__total b { font-family: var(--serif); font-weight: 400; font-size: 2rem; letter-spacing: 0; color: var(--gold); }
+.addon__note { margin: 0; font-size: 13px; color: var(--faint); }

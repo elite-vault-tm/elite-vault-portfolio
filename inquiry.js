@@ -248,11 +248,14 @@
     need("f-destination", "Which destination is this campaign promoting?");
     need("f-departure", "Please add the departure date.");
     need("f-flyer", "Please share a link to your current flyer.", LINK);
-    need("f-landing", "Please share your trip landing page.", LINK);
+    // A separate trip landing page is optional; check it only if one was given.
+    var land = document.getElementById("f-landing");
+    if (land.value.trim() && !LINK.test(land.value.trim())) { setError("f-landing", "That link doesn't look quite right. Please paste the full address, or leave it blank."); problems.push(land); }
+    else clearError("f-landing");
     need("f-booking", "Please share your booking link.", LINK);
     var allReady = readyBoxes.every(function (b) { return b.checked; });
     $("#ready-list").classList.toggle("is-invalid", !allReady);
-    if (!allReady) { $("#ready-err").textContent = "All eight need to be in place for this offer. If something isn't ready yet, a regular production inquiry is the better fit."; problems.push(readyBoxes.filter(function (b) { return !b.checked; })[0]); }
+    if (!allReady) { $("#ready-err").textContent = "All five need to be in place for this offer. If something isn't ready yet, a regular production inquiry is the better fit."; problems.push(readyBoxes.filter(function (b) { return !b.checked; })[0]); }
     else $("#ready-err").textContent = "";
     if (!$("#f-terms").checked) { $("#f-terms-err").textContent = "Please review and agree to the production terms."; problems.push($("#f-terms")); }
     else $("#f-terms-err").textContent = "";
@@ -316,7 +319,7 @@
     var n = ch.getAttribute("data-ch");
     if (UPGRADE) {
       if (n === "1") return ["f-name", "f-business", "f-email"].every(function (id) { return document.getElementById(id).value.trim(); });
-      if (n === "2") return ["f-destination", "f-departure", "f-flyer", "f-landing", "f-booking"].every(function (id) { return document.getElementById(id).value.trim(); });
+      if (n === "2") return ["f-destination", "f-departure", "f-flyer", "f-booking"].every(function (id) { return document.getElementById(id).value.trim(); });
       if (n === "3") return readyBoxes.every(function (b) { return b.checked; });
       if (n === "4") return $("#f-terms").checked && $("#f-portfolio").checked;
       return false;
@@ -489,7 +492,7 @@
       $(".done__content .eyebrow").textContent = "Application Received";
       $("#done-title").innerHTML = '<span class="line"><span class="line__in" style="--d:1">Your Campaign</span></span>' +
         '<span class="line"><span class="line__in line__in--gold" style="--d:2"><em>Is in Good Hands.</em></span></span>';
-      $(".done__copy").textContent = "Thank you for applying. I'll personally review your existing travel campaign and contact you within two business days with your next steps.";
+      $(".done__copy").innerHTML = "Thank you for applying. Your application has been received, and <strong>no payment has been collected</strong>. I'll personally review your campaign and respond within two business days. Your spot is secured only after your application is approved and payment is received.";
       $("#done-summary").innerHTML =
         "<dt>Reference</dt><dd>" + esc(id) + "</dd>" +
         "<dt>Offer</dt><dd>" + esc(CAMPAIGN.name) + "</dd>" +
@@ -551,7 +554,7 @@
       var names = ["You & Your Business", "Your Trip Campaign", "Campaign Ready Check", "Your Campaign & Terms", "Final Details"];
       $all("#chapter-list .chapters__name").forEach(function (n, i) { if (names[i]) n.textContent = names[i]; });
       $(".submit__text", submitBtn).textContent = "Submit My Application";
-      var sn = $(".submit__note"); if (sn) sn.textContent = "Submitting an application doesn't charge anything or reserve a spot. Spots are secured once I approve your campaign and payment is received.";
+      var sn = $(".submit__note"); if (sn) sn.textContent = "No payment required to apply. Spots are secured once I approve your campaign and payment is received.";
       var back = $(".inq-back"); if (back) { back.href = "campaign-upgrade.html"; back.innerHTML = '<span aria-hidden="true">&larr;</span> Back to the Campaign Upgrade'; }
       var dmin = new Date();
       $("#f-departure").min = dmin.getFullYear() + "-" + String(dmin.getMonth() + 1).padStart(2, "0") + "-" + String(dmin.getDate()).padStart(2, "0");

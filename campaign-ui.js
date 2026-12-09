@@ -87,11 +87,23 @@
         try { other.contentWindow.postMessage('{"event":"command","func":"pauseVideo","args":""}', "*"); } catch (e) {}
       });
       var f = document.createElement("iframe");
-      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&enablejsapi=1";
+      // The animated subtitles are part of each video, so don't ask YouTube for its own
+      // captions on top (viewers can still turn them on with YouTube's CC button).
+      f.src = "https://www.youtube-nocookie.com/embed/" + id + "?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1";
       f.title = btn.getAttribute("data-title") || C.barbados.title;
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.referrerPolicy = "strict-origin-when-cross-origin";
       f.allowFullscreen = true;
+      f.addEventListener("load", function () {
+        var post = function (m) { try { f.contentWindow.postMessage(JSON.stringify(m), "*"); } catch (e) {} };
+        post({ event: "listening", id: 1, channel: "widget" });
+        [700, 1600, 3200].forEach(function (t) {
+          setTimeout(function () {
+            post({ event: "command", func: "unloadModule", args: ["captions"] });
+            post({ event: "command", func: "unloadModule", args: ["cc"] });
+          }, t);
+        });
+      });
       // Stop the silent preview completely before the commercial (with sound) starts.
       var v = $("video", phone);
       if (v) { v.dataset.hold = "1"; v.pause(); v.removeAttribute("src"); $all("source", v).forEach(function (s) { s.remove(); }); v.load(); v.remove(); }

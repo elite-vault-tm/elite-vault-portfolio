@@ -50,8 +50,23 @@
     return m ? m[1] : null;
   }
   function embedUrl(id) {
+    // cc_load_policy=0 and the caption unload below keep YouTube from adding
+    // its own captions over the animated subtitles already in each video.
+    // Viewers can still switch captions on with YouTube's CC button.
     return "https://www.youtube-nocookie.com/embed/" + id +
-      "?autoplay=1&playsinline=1&rel=0&modestbranding=1";
+      "?autoplay=1&playsinline=1&rel=0&modestbranding=1&cc_load_policy=0&iv_load_policy=3&enablejsapi=1";
+  }
+  function quietCaptions(iframe) {
+    function post(msg) { try { iframe.contentWindow.postMessage(JSON.stringify(msg), "*"); } catch (e) {} }
+    iframe.addEventListener("load", function () {
+      post({ event: "listening", id: 1, channel: "widget" });
+      [700, 1600, 3200].forEach(function (t) {
+        setTimeout(function () {
+          post({ event: "command", func: "unloadModule", args: ["captions"] });
+          post({ event: "command", func: "unloadModule", args: ["cc"] });
+        }, t);
+      });
+    });
   }
   function watchUrl(video) {
     return video.isShort === false
@@ -413,6 +428,44 @@
     });
   }
 
+  /* ---------------- COLLAPSIBLE COLLECTIONS ----------------
+     One featured production shows; the rest stay collapsed until the
+     visitor asks for them. Collapsed covers never load (they are hidden). */
+  var collapseCount = 0;
+  function collapsible(openLabel, buildInner) {
+    var id = "collection-" + (++collapseCount);
+    var wrap = el("div", "collection");
+    var toggle = el("button", "collection__toggle btn btn--line",
+      '<span class="collection__label">' + esc(openLabel) + '</span><span class="collection__icon" aria-hidden="true"></span>');
+    toggle.type = "button";
+    toggle.setAttribute("aria-expanded", "false");
+    toggle.setAttribute("aria-controls", id);
+    var panel = el("div", "collection__panel");
+    panel.id = id;
+    panel.hidden = true;
+    buildInner(panel);
+    var less = el("button", "collection__less", "Show Less");
+    less.type = "button";
+    less.setAttribute("aria-controls", id);
+    panel.appendChild(less);
+    function set(open, focusBack) {
+      panel.hidden = !open;
+      toggle.setAttribute("aria-expanded", String(open));
+      toggle.classList.toggle("is-open", open);
+      $(".collection__label", toggle).textContent = open ? "Show Less" : openLabel;
+      if (open) $all(".reveal", panel).forEach(function (n) { n.classList.add("is-in"); });
+      if (!open && focusBack) {
+        toggle.focus({ preventScroll: true });
+        toggle.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "center" });
+      }
+    }
+    toggle.addEventListener("click", function () { set(panel.hidden, false); });
+    less.addEventListener("click", function () { set(false, true); });
+    wrap.appendChild(toggle);
+    wrap.appendChild(panel);
+    return wrap;
+  }
+
   /* ---------------- SERIES ---------------- */
   function episodeCard(v, showNumber) {
     var item = el("div", "ep");
@@ -459,35 +512,25 @@
       top.appendChild(screen);
       block.appendChild(top);
 
-      // Episode collection
-      var railWrap = el("div", "rail-wrap reveal");
-      var head = el("div", "wrap rail-head");
-      var railId = "rail-" + cat.id;
-      head.innerHTML =
-        '<p class="rail-head__title">All Episodes <span>' + eps.length + "</span></p>" +
-        '<p class="rail-head__hint" aria-hidden="true">Swipe for more <span class="arrow">&rarr;</span></p>' +
-        '<div class="rail-head__arrows">' +
-          '<button type="button" class="rail-arrow" data-dir="-1" aria-controls="' + railId + '" aria-label="Previous episodes">&larr;</button>' +
-          '<button type="button" class="rail-arrow" data-dir="1" aria-controls="' + railId + '" aria-label="More episodes">&rarr;</button>' +
-        "</div>";
-      railWrap.appendChild(head);
-
-      var rail = el("div", "rail");
-      rail.id = railId;
-      rail.setAttribute("role", "list");
-      rail.setAttribute("aria-label", cat.name + " episodes");
-      eps.forEach(function (v) {
-        var card = episodeCard(v, true);
-        card.setAttribute("role", "listitem");
-        rail.appendChild(card);
-      });
-      railWrap.appendChild(rail);
-
-      var progress = el("div", "wrap rail-progress", '<span class="rail-progress__bar"></span>');
-      railWrap.appendChild(progress);
-      block.appendChild(railWrap);
+      // The remaining episodes, collapsed until asked for.
+      var rest = eps.filter(function (v) { return v !== feat; });
+      if (rest.length) {
+        var coll = el("div", "wrap series__more");
+        coll.appendChild(collapsible("Explore the Full Series", function (panel) {
+          panel.appendChild(el("p", "collection__title", esc(cat.name) + " <span>" + eps.length + " episodes</span>"));
+          var grid = el("div", "collection__grid");
+          grid.setAttribute("role", "list");
+          grid.setAttribute("aria-label", cat.name + " episodes");
+          rest.forEach(function (v) {
+            var card = episodeCard(v, true);
+            card.setAttribute("role", "listitem");
+            grid.appendChild(card);
+          });
+          panel.appendChild(grid);
+        }));
+        block.appendChild(coll);
+      }
       mount.appendChild(block);
-      wireRail(rail, head, progress);
     });
   }
 
@@ -521,7 +564,11 @@
     var mount = $("#storytelling-mount");
     if (!mount) return;
     CATEGORIES.filter(function (c) { return c.layout === "gallery"; }).forEach(function (cat) {
-      videosIn(cat.id).forEach(function (v, i) {
+      var list = videosIn(cat.id);
+      var feat = featuredOf(list);
+      var ordered = [feat].concat(list.filter(function (v) { return v !== feat; }));
+      var morePanel = null;
+      ordered.forEach(function (v, i) {
         var row = el("article", "story reveal" + (i % 2 ? " story--alt" : ""));
         row.appendChild(buildCover(v, { size: "story" }));
         var txt = el("div", "story__text");
@@ -532,7 +579,11 @@
           '<button type="button" class="text-play" data-play="' + esc(v.id) + '">' +
           '<span class="text-play__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>Watch</button>';
         row.appendChild(txt);
-        mount.appendChild(row);
+        if (i === 0) { mount.appendChild(row); return; }
+        if (!morePanel) {
+          mount.appendChild(collapsible("View More Productions", function (panel) { morePanel = panel; }));
+        }
+        morePanel.insertBefore(row, $(".collection__less", morePanel));
       });
     });
   }
@@ -628,6 +679,7 @@
       iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       iframe.allowFullscreen = true;
       iframe.referrerPolicy = "strict-origin-when-cross-origin";
+      quietCaptions(iframe);
       frame.appendChild(iframe);
     } else {
       frame.appendChild(el("div", "player__pending",

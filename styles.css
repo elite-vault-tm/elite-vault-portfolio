@@ -747,3 +747,24 @@ body:not(.is-loading) .hero__anim {
   *, *::before, *::after { animation: none !important; transition: none !important; }
   .reveal, .hero__anim { opacity: 1 !important; transform: none !important; }
 }
+
+/* ---------- Curated collections (2026-12-09): one featured production, the rest on request ---------- */
+.series__more { margin-top: clamp(28px, 4vw, 48px); }
+.collection { display: flex; flex-direction: column; align-items: flex-start; gap: 22px; }
+.beyond__list .collection { margin-top: 6px; }
+.collection__toggle { gap: 12px; }
+.collection__icon { width: 9px; height: 9px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: translateY(-2px) rotate(45deg); transition: transform 0.3s var(--ease); }
+.collection__toggle.is-open .collection__icon { transform: translateY(2px) rotate(-135deg); }
+.collection__panel { width: 100%; }
+.collection__panel:not([hidden]) { display: flex; flex-direction: column; gap: clamp(22px, 3vw, 34px); animation: collIn 0.45s var(--ease) both; }
+@keyframes collIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+.collection__title { margin: 0; font-size: 11px; font-weight: 600; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
+.collection__title span { color: var(--gold); margin-left: 10px; }
+.collection__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: clamp(18px, 2.4vw, 30px); }
+.collection__grid .ep { flex: none; min-width: 0; }
+.collection__less { align-self: flex-start; background: none; border: 0; border-bottom: 1px solid var(--line-strong); padding: 4px 0; font: inherit; font-size: 13px; letter-spacing: 0.08em; color: var(--muted); cursor: pointer; }
+.collection__less:hover, .collection__less:focus-visible { color: var(--gold); border-color: var(--gold); }
+@media (max-width: 600px) { .collection__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (prefers-reduced-motion: reduce) { .collection__panel:not([hidden]) { animation: none; } .collection__icon { transition: none; } }
+.services__foot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 30px; margin-top: 40px; }
+.services__foot .services__note { margin: 0; }

@@ -57,7 +57,7 @@
       <nav class="nav__links" aria-label="Primary">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
-        <a href="campaign-upgrade.html" class="nav__offer">Campaign Upgrade</a>
+        <a href="campaign-upgrade.html" class="nav__offer">The $99 Offer</a>
         <a href="#packages" data-packages-link>Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
@@ -73,7 +73,7 @@
       <nav aria-label="Mobile">
         <a href="#work">The Work</a>
         <a href="#services">Services</a>
-        <a href="campaign-upgrade.html" class="nav__offer">Campaign Upgrade</a>
+        <a href="campaign-upgrade.html" class="nav__offer">The $99 Offer</a>
         <a href="#packages" data-packages-link>Packages</a>
         <a href="#process">The Process</a>
         <a href="#about">About</a>
@@ -104,8 +104,8 @@
           <p class="hero__lede hero__anim" style="--d:3">You've posted the flyer. Shared the itinerary. Listed the price. But can your clients picture themselves there?</p>
           <p class="hero__copy hero__anim" style="--d:4">I create custom commercials, animated series and cinematic travel videos that help your audience feel the vacation before they ever pack a suitcase.</p>
           <div class="cta-row hero__anim" style="--d:5">
-            <a class="btn btn--gold" href="inquiry.html">Let's Create Your Video</a>
-            <a class="btn btn--line" href="#work">Watch My Work</a>
+            <a class="btn btn--gold" href="campaign-upgrade.html">Explore the $99 Offer</a>
+            <a class="btn btn--line" href="inquiry.html">Let's Create</a>
           </div>
         </div>
       </div>
@@ -141,7 +141,6 @@
               </ul>
             </div>
 
-            <a class="btn btn--gold" href="inquiry.html?service=commercial">I Want a Commercial Like This</a>
           </div>
         </div>
         <div class="more-row" id="commercial-more" hidden></div>
@@ -159,7 +158,8 @@
     </section>
 
     <!-- ================= 3. WHY CUSTOM VIDEO ================= -->
-    <section class="section compare" aria-labelledby="compare-title">
+    <!-- Hidden 2026-12-09: repeats the "more than a flyer" message already made in the hero and commercials. Remove "hidden" to show it again. -->
+    <section class="section compare" aria-labelledby="compare-title" hidden>
       <div class="wrap">
         <header class="compare__head reveal">
           <p class="label label--dark"><span class="label__num">02</span> Why Custom Video</p>
@@ -197,7 +197,7 @@
       <div class="wrap">
         <header class="section-head section-head--split reveal">
           <div>
-            <p class="label"><span class="label__num">03</span> Original Series</p>
+            <p class="label"><span class="label__num">02</span> Original Series</p>
             <h2 class="section-title" id="series-title">Give Them Something to Watch <em>Between Bookings.</em></h2>
           </div>
           <div class="section-head__copy">
@@ -217,7 +217,7 @@
             <p class="callout__beats">Your niche. Your audience. Your characters. Your stories.</p>
             <p>From cruise humor and destination experiences to group travel personalities and travel education, your series can give your audience something to look forward to while keeping your business visible between trip promotions.</p>
           </div>
-          <a class="btn btn--gold" href="inquiry.html?service=series">I Want My Own Series</a>
+          <a class="btn btn--line" href="inquiry.html?service=series">Let's Create</a>
         </aside>
       </div>
     </section>
@@ -227,11 +227,10 @@
       <div class="wrap">
         <div class="beyond__grid">
           <header class="beyond__head reveal">
-            <p class="label"><span class="label__num">04</span> Beyond Travel</p>
+            <p class="label"><span class="label__num">03</span> Beyond Travel</p>
             <h2 class="section-title section-title--sm" id="beyond-title">Some Messages Deserve <em>More Than a Caption.</em></h2>
             <p>Whether you're explaining something important, sharing a relatable experience or communicating what makes your business different, storytelling can make your message more memorable.</p>
             <p class="muted">These productions demonstrate additional creative techniques, including animated characters, musical narration, emotional storytelling and custom creative direction.</p>
-            <a class="btn btn--line" href="inquiry.html?service=storytelling">Let's Tell Your Story</a>
           </header>
           <div class="beyond__list" id="storytelling-mount"></div>
         </div>
@@ -243,7 +242,7 @@
       <div class="wrap">
         <header class="section-head section-head--split reveal">
           <div>
-            <p class="label"><span class="label__num">05</span> Creative Services</p>
+            <p class="label"><span class="label__num">04</span> Creative Services</p>
             <h2 class="section-title" id="services-title">You Sell the Trips. <em>I'll Handle the Creative.</em></h2>
           </div>
           <div class="section-head__copy">
@@ -266,7 +265,6 @@
               <li>Vacation campaigns</li>
               <li>Social media advertisements</li>
             </ul>
-            <a class="service__cta" href="inquiry.html?service=commercial">Create My Commercial <span aria-hidden="true" class="arrow">&rarr;</span></a>
           </li>
           <li class="service reveal">
             <span class="service__num" aria-hidden="true">02</span>
@@ -281,7 +279,6 @@
               <li>Travel humor</li>
               <li>Episodic social media content</li>
             </ul>
-            <a class="service__cta" href="inquiry.html?service=series">Create My Series <span aria-hidden="true" class="arrow">&rarr;</span></a>
           </li>
           <li class="service reveal">
             <span class="service__num" aria-hidden="true">03</span>
@@ -296,53 +293,39 @@
               <li>Brand awareness campaigns</li>
               <li>Emotionally driven productions</li>
             </ul>
-            <a class="service__cta" href="inquiry.html?service=storytelling">Tell My Story <span aria-hidden="true" class="arrow">&rarr;</span></a>
           </li>
         </ol>
-        <p class="services__note reveal">Every production is custom. Tell me about your project and I'll recommend the right approach.</p>
+        <div class="services__foot reveal">
+          <p class="services__note">Every production is custom. Tell me about your project and I'll recommend the right approach.</p>
+          <a class="btn btn--gold" href="inquiry.html">Let's Create</a>
+        </div>
       </div>
     </section>
 
-    <!-- ================= THE TRAVEL CAMPAIGN UPGRADE (limited introductory offer) ================= -->
-    <section class="cuf" id="campaign-upgrade" aria-labelledby="cuf-title">
+    <!-- ================= THE $99 OFFER: short teaser. The full offer lives on campaign-upgrade.html ================= -->
+    <section class="cuf cuf--teaser" id="campaign-upgrade" aria-labelledby="cuf-title">
       <div class="wrap cuf__grid">
         <div class="cuf__visual" aria-hidden="true">
           <div class="cuf__photo"><img src="assets/campaign/photos/barbados-01.webp" alt="" loading="lazy"></div>
           <div class="cuf__photo"><img src="assets/campaign/photos/barbados-07.webp" alt="" loading="lazy"></div>
           <div class="cuf__photo"><img src="assets/campaign/photos/barbados-05.webp" alt="" loading="lazy"></div>
           <div class="cuf__photo"><img src="assets/campaign/photos/barbados-12.webp" alt="" loading="lazy"></div>
-          <div class="cu-phone">
-            <video class="cu-phone__video" data-preview muted loop playsinline preload="none" poster="assets/campaign/video/barbados-poster.jpg">
-              <source src="assets/campaign/video/barbados-preview.mp4" type="video/mp4">
-            </video>
-          </div>
-          <p class="cuf__vcap">From camera roll to commercial</p>
+          <div class="cu-phone"><img class="cu-phone__poster" src="assets/campaign/video/barbados-poster.jpg" alt="" loading="lazy"></div>
         </div>
 
         <div class="cuf__body">
           <p class="cuf__label"><img src="assets/images/elite-vault-lock.png" alt="" width="30" height="30">Limited Introductory Offer</p>
-          <p class="cuf__name">The Travel Campaign Upgrade</p>
-          <h2 class="cuf__title" id="cuf-title">Your Existing Campaign. <em>Reimagined.</em></h2>
-          <p class="cuf__lede">Hand me the trip you're already promoting and the photos already sitting in your phone. I'll turn them into a cinematic campaign that helps travelers feel the vacation before they book it.</p>
-          <ul class="cuf__list" aria-label="Included in The Travel Campaign Upgrade"></ul>
-          <div class="cuf__total">
-            <p class="cuf__price"><span>Your complete travel marketing campaign, all yours for only</span><b>$99</b></p>
-          </div>
-          <p class="cuf__rate">Exclusive introductory offer</p>
-          <p class="cuf__addon">Optional custom narration available for $50 more.</p>
+          <h2 class="cuf__title" id="cuf-title">Travel Advisors, <em>This One's for You!</em></h2>
           <div class="cuf__open">
-            <p class="cu-spots-chip"><span class="cu-spots-chip__dots" aria-hidden="true"></span><span data-spots-text>5 of 5 Spots Available</span></p>
-            <div class="cuf__act">
-              <a class="btn btn--gold btn--xl" data-apply href="inquiry.html?offer=upgrade">Claim My $99 Campaign <span aria-hidden="true" class="arrow">&rarr;</span></a>
-              <a class="cuf__more" href="campaign-upgrade.html">See everything included</a>
-            </div>
+            <p class="cuf__lede">Transform your existing travel content into a complete, ready-to-post promotional campaign for just <b class="cuf__99">$99</b>.</p>
+            <p class="cuf__seats">Five Advisors. Five Campaigns.</p>
+            <a class="btn btn--gold btn--xl" href="campaign-upgrade.html">Explore the $99 Offer <span aria-hidden="true" class="arrow">&rarr;</span></a>
           </div>
           <div class="cuf__closed">
             <p class="cu-spots-chip"><span data-spots-text>All Five Introductory Spots Have Been Claimed.</span></p>
             <p class="cuf__lede">For any other project, start a general creative production inquiry anytime.</p>
-            <a class="btn btn--line" href="inquiry.html">Start a Production Inquiry</a>
+            <a class="btn btn--line" href="inquiry.html">Let's Create</a>
           </div>
-          <p class="cuf__fine">Five advisors. Five campaigns. Featured example: Barbados, a demonstration from my own travel business, Elite Tripps&reg;. Not a client production.</p>
         </div>
       </div>
     </section>
@@ -374,7 +357,7 @@
     <section class="section process" id="process" aria-labelledby="process-title">
       <div class="wrap">
         <header class="process__head reveal">
-          <p class="label label--dark"><span class="label__num">06</span> From Idea to Screen</p>
+          <p class="label label--dark"><span class="label__num">05</span> From Idea to Screen</p>
           <h2 class="section-title" id="process-title">No Filming. No Complicated AI Tools. <em>No Extra Job for You.</em></h2>
           <div class="process__intro">
             <p>You've got clients to take care of and trips to book. You don't need to become a video producer, too.</p>
@@ -416,7 +399,7 @@
           <!-- Filled by script.js: portrait if supplied, otherwise a typographic panel -->
         </div>
         <div class="about__text reveal">
-          <p class="label"><span class="label__num">07</span> Meet Your Creative Partner</p>
+          <p class="label"><span class="label__num">06</span> Meet Your Creative Partner</p>
           <h2 class="section-title" id="about-title">I Understand Your Business Because <em>I'm in It, Too.</em></h2>
           <p class="lede">I'm Sabrina Nichols Johnson, the creative force behind The Elite Vault and the owner of Elite Tripps&reg;.</p>
           <p>As a travel professional and AI video creator, I understand what it's like to promote group trips, answer endless questions and try to communicate the excitement of a vacation through a screen.</p>
@@ -436,7 +419,7 @@
           <p>Your clients need more than dates, prices and destinations. They need to picture themselves there. Let me turn your next trip into an experience they'll want to be part of.</p>
         </div>
         <div class="inquiry__box reveal">
-          <a class="btn btn--gold btn--xl" href="inquiry.html">Bring My Trip to Life</a>
+          <a class="btn btn--gold btn--xl" href="inquiry.html">Let's Create</a>
           <p class="inquiry__note">No filming. No editing. No complicated AI tools.</p>
         </div>
       </div>
@@ -471,7 +454,6 @@
           <span class="player__count" id="player-count"></span>
           <button type="button" class="player__step" id="player-next">Next <span aria-hidden="true">&rarr;</span></button>
         </div>
-        <a class="btn btn--gold player__cta" id="player-cta" href="inquiry.html">Let's Create Yours</a>
         <a class="player__yt" id="player-yt" href="#" target="_blank" rel="noopener">Video not loading? Watch on YouTube</a>
       </div>
       <button type="button" class="player__close" data-player-close aria-label="Close video">

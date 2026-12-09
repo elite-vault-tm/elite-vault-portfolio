@@ -255,13 +255,14 @@
             </div>
             <div class="row row--2">
               <div class="field">
-                <input class="field__input" type="text" id="f-landing" name="Trip landing page" required placeholder=" " inputmode="url" autocomplete="off">
-                <label class="field__label" for="f-landing">Trip landing page URL</label>
+                <input class="field__input" type="text" id="f-landing" name="Trip landing page" placeholder=" " inputmode="url" autocomplete="off">
+                <label class="field__label" for="f-landing">Trip landing page <span class="opt">(optional)</span></label>
                 <p class="field__error" id="f-landing-err"></p>
               </div>
               <div class="field">
                 <input class="field__input" type="text" id="f-booking" name="Booking link" required placeholder=" " inputmode="url" autocomplete="off">
                 <label class="field__label" for="f-booking">Booking link</label>
+                <p class="field__hint">A host agency booking link works.</p>
                 <p class="field__error" id="f-booking-err"></p>
               </div>
             </div>
@@ -269,16 +270,13 @@
 
           <fieldset class="chapter" data-ch="3" data-mode="upgrade" hidden disabled aria-describedby="ready-err">
             <legend class="chapter__head"><span class="chapter__num">03</span><span class="chapter__title">Is Your Campaign Ready?</span></legend>
-            <p class="chapter__intro">Please confirm each item. This service enhances an existing campaign, so all eight need to be in place.</p>
+            <p class="chapter__intro">Please confirm each item. A separate trip landing page and existing video footage are optional.</p>
             <div class="ready" id="ready-list">
-              <label class="tick tick--ready"><input type="checkbox" id="r-1"><span>I have an existing travel campaign.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-2"><span>I have a current promotional flyer.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-3"><span>I have a working landing page and booking link.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-4"><span>My travel dates and destination are confirmed.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-5"><span>My pricing and deposit information are established.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-6"><span>My itinerary and experience highlights are finalized.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-7"><span>I have existing business branding.</span></label>
-              <label class="tick tick--ready"><input type="checkbox" id="r-8"><span>I have original travel photographs and permission to use all the materials I submit (video footage is optional).</span></label>
+              <label class="tick tick--ready"><input type="checkbox" id="r-1"><span>My trip is established, with a confirmed itinerary and travel dates.</span></label>
+              <label class="tick tick--ready"><input type="checkbox" id="r-2"><span>My pricing and deposit information are confirmed.</span></label>
+              <label class="tick tick--ready"><input type="checkbox" id="r-3"><span>I have an existing promotional flyer.</span></label>
+              <label class="tick tick--ready"><input type="checkbox" id="r-4"><span>I have a working booking link.</span></label>
+              <label class="tick tick--ready"><input type="checkbox" id="r-5"><span>I have travel photographs and business branding I have permission to use.</span></label>
             </div>
             <input type="hidden" name="Campaign requirements confirmed" id="f-ready-out">
             <p class="field__error" id="ready-err"></p>
